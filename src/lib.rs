@@ -463,10 +463,10 @@ mod tests {
 
     #[test]
     fn pipeline_copy_is_localized() {
-        assert_eq!(Language::En.pipeline().production, "Rust production");
-        assert_eq!(Language::En.pipeline().gates[3], "acceptance");
-        assert_eq!(Language::Ru.pipeline().production, "Rust в производстве");
-        assert_eq!(Language::Ru.pipeline().gates[3], "приёмка");
+        assert_eq!(Language::En.pipeline().production, "Proven in production");
+        assert_eq!(Language::En.pipeline().gates[3], "evidence");
+        assert_eq!(Language::Ru.pipeline().production, "Доказано в производстве");
+        assert_eq!(Language::Ru.pipeline().gates[3], "доказательства");
     }
 
     #[test]
