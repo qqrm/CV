@@ -59,7 +59,19 @@ jobs:
       - name: Setup Rust toolchain and cache
         uses: ./prod/.github/actions/setup-rust
 
-      - name: Install Rust wasm target
+      # rustup resolves the toolchain from rust-toolchain.toml relative to the
+      # working directory, so this must run inside each checkout — from the
+      # workspace root it would target the runner default instead of the
+      # pinned 1.99.0.
+      - name: Install Rust wasm target (production tree)
+        working-directory: prod
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup target add wasm32-unknown-unknown
+
+      - name: Install Rust wasm target (preview tree)
+        working-directory: preview
         shell: bash
         run: |
           set -euo pipefail
