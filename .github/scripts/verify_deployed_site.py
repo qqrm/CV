@@ -23,7 +23,8 @@ ROOT_ROBOTS = f"{ORIGIN}/robots.txt"
 SITEMAP = f"{BASE}sitemap.xml"
 ASSETS = (
     "", "ru/", "cv.md", "cv_ru.md", "cv.txt", "cv_ru.txt", "cv.html",
-    "cv_ru.html", "llms.txt", "Belyakov_en_light.pdf", "NotoSans-Regular.ttf",
+    "cv_ru.html", "llms.txt", "Belyakov_en_light.pdf", "Belyakov_en_dark.pdf",
+    "Belyakov_ru_light.pdf", "Belyakov_ru_dark.pdf", "NotoSans-Regular.ttf",
     "NotoSans-Bold.ttf", "NotoSans-Italic.ttf", "NotoSans-BoldItalic.ttf",
     "style.css", "services/services.css", "services/theme.js", "favicon.svg",
 )

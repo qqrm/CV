@@ -17,23 +17,29 @@
 ) = [
   #let themes = (
     light: (
-      background: rgb("#ffffff"),
-      text: rgb("#1f2933"),
-      muted: rgb("#6b7280"),
-      link: rgb("#0645ad"),
+      background: rgb("#f1f2ed"),
+      text: rgb("#111318"),
+      muted: rgb("#626974"),
+      link: rgb("#234dcc"),
     ),
     dark: (
-      background: rgb("#121212"),
-      text: rgb("#e5e7eb"),
-      muted: rgb("#9ca3af"),
-      link: rgb("#9cdcfe"),
+      background: rgb("#0d0f13"),
+      text: rgb("#f0f2ec"),
+      muted: rgb("#a0a6b0"),
+      link: rgb("#b7c5ff"),
     ),
   )
   #let palette = themes.at(theme, default: themes.light)
+  #let hero_bg = rgb("#090b10")
+  #let hero_text = rgb("#f6f7f2")
+  #let hero_muted = rgb("#b7bbc5")
+  #let lime = rgb("#d8ff3f")
+  #let proof_text = rgb("#0b0d10")
+  #let proof_muted = rgb("#36400f")
 
-  #set page(fill: palette.background, margin: (x: 1.45cm, y: 1.35cm))
-  #set text(font: ("Libertinus Serif", "Noto Sans"), size: 9.8pt, fill: palette.text)
-  #set par(leading: if lang == "ru" { 0.78em } else { 0.65em })
+  #set page(fill: palette.background, margin: (x: 1.15cm, y: 1.1cm))
+  #set text(font: ("Noto Sans", "Libertinus Serif"), size: 9.3pt, fill: palette.text)
+  #set par(leading: if lang == "ru" { 0.72em } else { 0.62em })
   #show heading.where(level: 3): it => [
     #v(0.85em)
     #it
@@ -53,76 +59,108 @@
   }
   #let title = if title == none { default_title } else { title }
   #let subtitle = if subtitle == none { default_subtitle } else { subtitle }
-  #let contact_labels = if lang == "ru" {
+  #let copy = if lang == "ru" {
     (
-      github: "GitHub",
-      email: "Email",
-      telegram: "Telegram",
-      linkedin: "LinkedIn",
+      headline: "ИИ-агенты",
+      headline_second: "пишут весь код.",
+      headline_accent: "Я отвечаю за production.",
+      statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
+      leadership: "Инженерное лидерство: контракт 280 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
+      record: "Production-доказательства — C++ → Rust",
+      loc_label: "Строк в промышленном проекте после миграции — весь код написали агенты",
+      time: "4 месяца",
+      time_label: "≈1,2 млн строк Rust с учётом переписываний",
+      cost: "\$2,4 тыс.",
+      cost_label: "Только прямые затраты на инструменты: 3 подписки × 4 месяца × $200",
     )
   } else {
     (
-      github: "GitHub",
-      email: "Email",
-      telegram: "Telegram",
-      linkedin: "LinkedIn",
+      headline: "AI agents",
+      headline_second: "write all the code.",
+      headline_accent: "I own production.",
+      statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
+      leadership: "Engineering leadership: ₽280M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
+      record: "Production proof — C++ → Rust",
+      loc_label: "Lines in the migrated production project — every line written by agents",
+      time: "4 months",
+      time_label: "≈1.2M Rust lines written, rewrites included",
+      cost: "\$2.4K",
+      cost_label: "Direct tooling spend only: 3 subscriptions × 4 months × $200",
     )
   }
-  #let contact_button(label, url) = link(url)[
-    #box(
-      inset: (x: 10pt, y: 4pt),
-      radius: 8pt,
-      stroke: 0.75pt + palette.link,
-      fill: if theme == "dark" { rgb("#0f1a2a") } else { rgb("#e6f6fc") },
-    )[
-      #set text(weight: "semibold", size: 10pt)
-      #label
-    ]
+  #let contact_labels = if lang == "ru" {
+    (github: "GitHub", email: "Email", telegram: "Telegram", linkedin: "LinkedIn")
+  } else {
+    (github: "GitHub", email: "Email", telegram: "Telegram", linkedin: "LinkedIn")
+  }
+  #let proof_item(value, label) = [
+    #set text(fill: proof_text, size: 21pt, weight: "bold")
+    #value
+    #v(4pt)
+    #set text(fill: proof_muted, size: 7.1pt, weight: "regular")
+    #label
   ]
 
-  #align(center)[
-    #set text(size: 20pt, weight: "bold", fill: palette.text)
-    #name
+  #block(width: 100%, radius: 4pt, clip: true)[
+    #grid(
+      columns: (1.35fr, 0.85fr),
+      column-gutter: 0pt,
+      grid.cell(fill: hero_bg, inset: 16pt)[
+        #set text(fill: hero_text)
+        #show link: set text(fill: hero_text)
+        #grid(
+          columns: (20mm, 1fr),
+          column-gutter: 10pt,
+          box(width: 20mm, height: 20mm, radius: 2mm, clip: true)[
+            #image("../content/avatar.jpg", width: 100%, height: 100%, fit: "cover")
+          ],
+          [
+            #set text(fill: hero_muted, size: 7.8pt, weight: "bold")
+            #name
+            #v(3pt)
+            #set text(fill: lime, size: 9.8pt, weight: "bold")
+            #title
+            #v(3pt)
+            #set text(fill: hero_muted, size: 6.6pt, weight: "regular")
+            #subtitle
+          ],
+        )
+        #v(16pt)
+        #set text(size: 24pt, weight: "bold")
+        #copy.headline\
+        #copy.headline_second
+        #v(5pt)
+        #set text(fill: lime, size: 17pt, weight: "bold")
+        #copy.headline_accent
+        #v(12pt)
+        #set text(fill: hero_text, size: 7.8pt, weight: "regular")
+        #copy.statement
+        #v(9pt)
+        #line(length: 100%, stroke: 0.5pt + rgb("#3a3e48"))
+        #v(6pt)
+        #set text(fill: hero_muted, size: 6.4pt)
+        #copy.leadership
+        #v(10pt)
+        #set text(fill: hero_text, size: 7.2pt, weight: "bold")
+        #link(github_url)[#contact_labels.github] · #link(email_url)[#contact_labels.email] · #link(telegram_url)[#contact_labels.telegram] · #link(linkedin_url)[#contact_labels.linkedin]
+      ],
+      grid.cell(fill: lime, inset: 15pt)[
+        #set text(fill: proof_text, size: 8.2pt, weight: "bold")
+        #copy.record
+        #v(15pt)
+        #proof_item("400K+", copy.loc_label)
+        #v(12pt)
+        #line(length: 100%, stroke: 0.5pt + rgb("#a9c52f"))
+        #v(12pt)
+        #proof_item(copy.time, copy.time_label)
+        #v(12pt)
+        #line(length: 100%, stroke: 0.5pt + rgb("#a9c52f"))
+        #v(12pt)
+        #proof_item(copy.cost, copy.cost_label)
+      ],
+    )
   ]
-  #v(0.22em)
-  #align(center)[
-    #set text(size: 10.8pt, weight: "semibold", fill: palette.text)
-    #title
-  ]
-  #v(0.12em)
-  #align(center)[
-    #set text(size: 8.8pt, fill: palette.muted)
-    #subtitle
-  ]
-  #v(0.5em)
-  #align(center)[
-    #box(
-      width: 100%,
-      inset: (x: 12pt, y: 8pt),
-      radius: 4pt,
-      fill: if theme == "dark" { rgb("#26300f") } else { rgb("#edfac2") },
-    )[
-      #set text(size: 10.2pt, weight: "bold", fill: palette.text)
-      #if lang == "ru" [
-        400K+ строк написаны агентами · 4 месяца · \$2,4 тыс. прямых затрат на инструменты
-      ] else [
-        400K+ agent-written LOC · 4 months · \$2.4K direct tooling spend
-      ]
-    ]
-  ]
-  #v(0.35em)
-  #align(center)[
-    #set text(size: 11pt, fill: palette.link)
-    #h(0.3em)
-    #contact_button(contact_labels.github, github_url)
-    #h(0.35em)
-    #contact_button(contact_labels.email, email_url)
-    #h(0.35em)
-    #contact_button(contact_labels.telegram, telegram_url)
-    #h(0.35em)
-    #contact_button(contact_labels.linkedin, linkedin_url)
-  ]
-  #v(0.35em)
+  #v(0.8em)
 
   #let find_first_section(lines, i: 0) = if i >= lines.len() {
     none

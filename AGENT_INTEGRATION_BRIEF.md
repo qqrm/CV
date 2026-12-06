@@ -37,11 +37,12 @@ Do not reduce the candidate to “Rust developer” or “AI tools user”. The 
 ## Rendering changes
 The current role title and subtitle are kept in the top-level hero/header area. The title states the target Head of Engineering positioning, supported by prior Head of Development experience; the current Chapter Lead role remains explicit in the experience section:
 
-- Typst/PDF: `templates/resume.typ` renders a dog-free AI-first header with the title/subtitle, a compact 400K+ / 4 months / $2.4K production-proof strip, service-labeled contact links, and compact margins.
-- Web: `src/lib.rs` leads with AI-agent adoption and production evidence. The dog portrait is intentionally removed from the web, PDFs, distribution assets and social metadata; do not reintroduce it.
+- Typst/PDF: `templates/resume.typ` mirrors the web's black/lime AI-first hero and always embeds `content/avatar.jpg` as a compact first-page portrait. This asset is PDF-only so a future portrait replacement requires no template change.
+- Web: `src/lib.rs` leads with AI-agent adoption and production evidence, keeps the web hero dog-free, shows a labeled light/dark theme toggle, and exposes separate light/dark PDF links.
 - Web markdown rendering strips the raw Markdown heading/title area up to the first `##` section, so the Markdown can retain title/subtitle text for LLM parsing without duplicating it in the rendered site.
 - Pages output includes static machine-readable artifacts: `/cv.md`, `/cv_ru.md`, `/cv.txt`, `/cv_ru.txt`, `/cv.html`, `/cv_ru.html`, and `/llms.txt`.
-- CI: `.github/actions/build-pdfs/action.yml` validates the bundled Noto Sans fonts. The Typst font stack is Libertinus Serif with Noto Sans fallback for Cyrillic rendering.
+- CI: `.github/actions/build-pdfs/action.yml` validates bundled Noto Sans fonts, localized hero text, rendered light/dark backgrounds, the shared lime panel, and a first-page photograph of at least 100×100 pixels in every PDF. The Typst font stack is Noto Sans first with Libertinus Serif fallback.
+- Regression contract: never remove or weaken the PDF portrait gate. A PDF without its required photograph is a critical CI failure. The action includes a negative self-test that must reject a text-only PDF and a separate mismatched-theme self-test.
 
 ## Content changes
 The English and Russian CVs are written around five signals:

@@ -285,6 +285,59 @@ async function main() {
         await expectPage(page, servicesPath(lang), lang);
       }, false);
     }
+
+    for (const lang of ['en', 'ru']) {
+      for (const width of [375, 1440]) {
+        await check(`cv-${lang}-${width}`, width, 'light', async (page, requests) => {
+          const expectedHrefs = {
+            light: `/CV/Belyakov_${lang}_light.pdf`,
+            dark: `/CV/Belyakov_${lang}_dark.pdf`,
+          };
+          const expectedToggle = lang === 'en'
+            ? { light: 'Dark theme', dark: 'Light theme' }
+            : { light: 'Тёмная тема', dark: 'Светлая тема' };
+          const assertCvState = async (theme) => {
+            await page.locator('.hero-headline').waitFor();
+            await page.waitForFunction((expected) => document.documentElement.dataset.theme === expected, theme);
+            assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+            assert.equal(await page.locator('.theme-toggle-label').textContent(), expectedToggle[theme]);
+            assert.equal(await page.locator('.theme-toggle').isVisible(), true);
+            assert.equal(await page.locator('.hero img').count(), 0, 'The web hero must stay dog-free');
+            for (const variant of ['light', 'dark']) {
+              const link = page.locator(`.pdf-${variant}`);
+              await link.waitFor({ state: 'visible' });
+              assert.equal(await link.getAttribute('href'), expectedHrefs[variant]);
+            }
+            const icon = await page.locator('.theme-toggle img').getAttribute('src');
+            assert.ok(icon.endsWith(`/CV/${theme === 'light' ? 'moon' : 'sun'}.svg`));
+            const dimensions = await page.evaluate(() => ({
+              width: document.documentElement.clientWidth,
+              scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+            }));
+            assert.ok(dimensions.scrollWidth <= dimensions.width + 1, `CV horizontal overflow: ${JSON.stringify(dimensions)}`);
+          };
+
+          await open(page, cvPath(lang));
+          await assertCvState('light');
+          for (const variant of ['light', 'dark']) {
+            const response = await page.request.get(`${origin}${expectedHrefs[variant]}`);
+            assert.equal(response.status(), 200);
+            assert.match(response.headers()['content-type'] || '', /^application\/pdf/);
+            assert.equal((await response.body()).subarray(0, 4).toString(), '%PDF');
+          }
+          await screenshot(page, `cv-${lang}-${width}-light.png`);
+
+          await page.locator('.theme-toggle').click();
+          await assertCvState('dark');
+          assert.equal(await page.evaluate(() => localStorage.getItem('cv-theme')), 'dark');
+          await open(page, cvPath(lang));
+          await assertCvState('dark');
+          await screenshot(page, `cv-${lang}-${width}-dark.png`);
+          assert.deepEqual(requests.filter((url) => url.includes('avatar.jpg')), []);
+          return { lang, width, persistedTheme: 'dark', pdfVariants: 2 };
+        });
+      }
+    }
   } catch (error) {
     results.fatalError = error.stack;
     console.error(error);
@@ -295,7 +348,7 @@ async function main() {
     results.failed = results.checks.filter((check) => !check.passed).length;
     await fs.writeFile(path.join(output, 'results.json'), `${JSON.stringify(results, null, 2)}\n`);
     console.log(`Browser QA: ${results.passed} passed, ${results.failed} failed`);
-    if (results.fatalError || results.failed || results.checks.length !== 24) process.exitCode = 1;
+    if (results.fatalError || results.failed || results.checks.length !== 28) process.exitCode = 1;
   }
 }
 

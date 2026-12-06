@@ -88,10 +88,12 @@ impl Language {
         }
     }
 
-    fn download_label(self) -> &'static str {
-        match self {
-            Self::En => "Download PDF",
-            Self::Ru => "Скачать PDF",
+    fn download_label(self, theme: Theme) -> &'static str {
+        match (self, theme) {
+            (Self::En, Theme::Light) => "PDF — light",
+            (Self::En, Theme::Dark) => "PDF — dark",
+            (Self::Ru, Theme::Light) => "PDF — светлый",
+            (Self::Ru, Theme::Dark) => "PDF — тёмный",
         }
     }
 
@@ -213,6 +215,15 @@ impl Theme {
             (Self::Dark, Language::Ru) => "Переключить на светлую тему",
         }
     }
+
+    fn toggle_text(self, lang: Language) -> &'static str {
+        match (self, lang) {
+            (Self::Light, Language::En) => "Dark theme",
+            (Self::Light, Language::Ru) => "Тёмная тема",
+            (Self::Dark, Language::En) => "Light theme",
+            (Self::Dark, Language::Ru) => "Светлая тема",
+        }
+    }
 }
 
 struct ContactUrls;
@@ -307,8 +318,6 @@ pub fn App() -> impl IntoView {
         }
     });
 
-    let pdf_href = move || pdf_href(language.get(), theme.get());
-
     let contact_labels = move || language.get().contact_labels();
 
     view! {
@@ -326,6 +335,7 @@ pub fn App() -> impl IntoView {
                     Theme::Light => view! { <img src=MOON_SRC alt="Moon icon"/> },
                     Theme::Dark => view! { <img src=SUN_SRC alt="Sun icon"/> },
                 }}
+                <span class="theme-toggle-label">{move || theme.get().toggle_text(language.get())}</span>
             </button>
 
             <button
@@ -383,7 +393,12 @@ pub fn App() -> impl IntoView {
                     </nav>
 
                     <div class="actions">
-                        <a class="button" href=pdf_href>{move || language.get().download_label()}</a>
+                        <a class="button pdf-light" href=move || pdf_href(language.get(), Theme::Light)>
+                            {move || language.get().download_label(Theme::Light)}
+                        </a>
+                        <a class="secondary-button pdf-dark" href=move || pdf_href(language.get(), Theme::Dark)>
+                            {move || language.get().download_label(Theme::Dark)}
+                        </a>
                         <a
                             class="secondary-button"
                             href=move || language.get().services_path()
@@ -487,6 +502,14 @@ mod tests {
         assert_eq!(Language::Ru.hero().headline, "ИИ-агенты");
         assert_eq!(Language::Ru.hero().proof[1].value, "4 месяца");
         assert_eq!(Language::Ru.hero().proof[2].value, "$2,4 тыс.");
+    }
+
+    #[test]
+    fn visible_theme_and_pdf_labels_are_localized() {
+        assert_eq!(Theme::Light.toggle_text(Language::En), "Dark theme");
+        assert_eq!(Theme::Dark.toggle_text(Language::Ru), "Светлая тема");
+        assert_eq!(Language::En.download_label(Theme::Light), "PDF — light");
+        assert_eq!(Language::Ru.download_label(Theme::Dark), "PDF — тёмный");
     }
 
     #[test]

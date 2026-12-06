@@ -152,10 +152,18 @@ a {
 }
 
 .theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    padding: 0 12px;
+}
+
+.theme-toggle-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .theme-toggle img {

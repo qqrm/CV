@@ -52,7 +52,7 @@ jobs:
       - name: Assemble production-like dist
         run: scripts/assemble_pages_dist.sh
 
-      - name: Verify bilingual services in Chromium
+      - name: Verify services and CV in Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/cv-browser" --no-save --ignore-scripts playwright@1.62.1
           node "$RUNNER_TEMP/cv-browser/node_modules/playwright/cli.js" install chromium --with-deps
