@@ -86,6 +86,7 @@ Check that the candidate is comfortable publishing these claims:
 - “task-to-release lead time by 50%”
 - “API regression pipeline from 30 minutes to 5-7 minutes”
 - “1-2 production defects per quarter after service stabilization”
+- “ASEZ 2.0 contract value ₽280M, delivered on a tight deadline with a team built from scratch”
 - “400K+ lines in the migrated project”
 - “≈1.2M lines written in the Rust core during the first four months, rewrites included”
 - “Chapter Lead reporting directly to the CTO (CEO-2)”
