@@ -1,0 +1,128 @@
+name: deploy-design-preview
+
+# Deploy the CV redesign preview from its working branch while keeping the
+# production path intact. GitHub Pages mounts this repository's deployment
+# artifact at /CV/, so one artifact carries both trees:
+#   /CV/                — production build from main
+#   /CV/design-preview/ — preview build from codex/frontend-design-modernization
+#
+# The trigger branch is hardcoded; once the preview branch merges, the
+# workflow becomes inert on main and release-site resumes full control of
+# /CV/ (its artifact has no design-preview tree, so the preview path sunsets
+# with the merge).
+
+on:
+  push:
+    branches:
+      - codex/frontend-design-modernization
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_PROGRESS_WHEN: never
+
+concurrency:
+  group: deploy-design-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    name: Build production and preview, deploy Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: github.ref_name == 'codex/frontend-design-modernization'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout production sources (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+          path: prod
+
+      - name: Checkout preview sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: preview
+
+      - name: Setup Rust toolchain and cache
+        uses: ./prod/.github/actions/setup-rust
+
+      - name: Install Rust wasm target
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup target add wasm32-unknown-unknown
+
+      - name: Install Trunk
+        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39
+        with:
+          tool: trunk@0.21.14
+          fallback: none
+
+      - name: Build production PDFs with Typst
+        uses: ./prod/.github/actions/build-pdfs
+
+      - name: Build production site from main
+        working-directory: prod
+        shell: bash
+        run: |
+          set -euo pipefail
+          trunk build --release --config Trunk.toml
+          scripts/assemble_pages_dist.sh
+          mkdir -p pages-root
+          cp -a dist/. pages-root/
+
+      - name: Point preview sources at the design-preview subpath
+        working-directory: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            sed -i 's#/CV/#/CV/design-preview/#g' "$file"
+          done < <(grep -rlIZ --exclude-dir=.git --exclude-dir=target '/CV/' .)
+          grep -q 'public_url = "/CV/design-preview/"' Trunk.toml
+
+      - name: Build preview PDFs with Typst
+        uses: ./preview/.github/actions/build-pdfs
+
+      - name: Build preview site
+        working-directory: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          trunk build --release --config Trunk.toml
+          scripts/assemble_pages_dist.sh
+          mkdir -p pages-root/design-preview
+          cp -a dist/. pages-root/design-preview/
+          git rev-parse HEAD > pages-root/design-preview/preview-sha.txt
+
+      - name: Verify combined Pages tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s pages-root/index.html
+          test -s pages-root/robots.txt
+          test -s pages-root/design-preview/index.html
+          test -s pages-root/design-preview/Belyakov_en_light.pdf
+          grep -q '/CV/design-preview/' pages-root/design-preview/index.html
+          ! grep -R -n 'releases/latest/download/' pages-root >/dev/null
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: pages-root
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
