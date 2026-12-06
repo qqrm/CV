@@ -35,7 +35,7 @@ Do not reduce the candidate to “Rust developer” or “AI tools user”. The 
 - `templates/resume.typ`
 
 ## Rendering changes
-The role title and subtitle are kept in the top-level hero/header area and now match the CTO/Head/Fractional CTO positioning:
+The current role title and subtitle are kept in the top-level hero/header area. The title states the factual Chapter Lead / Engineering Manager role, while the body keeps the CTO/Head/Fractional CTO target positioning:
 
 - Typst/PDF: `templates/resume.typ` renders a cleaner PDF header with the title/subtitle, service-labeled contact links, compact margins, and an Inter-first font stack with Noto Sans fallback for Cyrillic rendering.
 - Web: `src/lib.rs` renders the same title/subtitle under the name in the hero header.
@@ -80,16 +80,17 @@ Do not remove these terms unless replacing them with stronger equivalent wording
 Check that the candidate is comfortable publishing these claims:
 
 - “15+ years in software engineering”
-- “5 years in engineering leadership”
+- “7+ years in engineering leadership”
 - “engineering organization of up to 45 specialists and 5+ cross-functional teams”
 - “20 services”
 - “task-to-release lead time by 50%”
 - “API regression pipeline from 30 minutes to 5-7 minutes”
 - “1-2 production defects per quarter after service stabilization”
-- “~200k LOC C++ codebase”
-- “initial three-month delivery milestone”
-- “lead a small Rust engineering team”
+- “400K+ lines in the migrated project”
+- “≈1.2M lines written in the Rust core during the first four months, rewrites included”
+- “Chapter Lead reporting directly to the CTO (CEO-2)”
 - “train engineers to operate coding agents”
+- “$2.4K actual subscription spend: three $200/month subscriptions for four months”
 
 If any claim is too sensitive, replace it with a less specific but still strong formulation. Do not invent metrics.
 

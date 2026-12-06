@@ -42,9 +42,9 @@
   #let default_name = if lang == "ru" { "Алексей Беляков" } else { "Alexey Belyakov" }
   #let name = if name == none { default_name } else { name }
   #let default_title = if lang == "ru" {
-    "Руководитель разработки (Head of Engineering)"
+    "Chapter Lead / Engineering Manager"
   } else {
-    "Head of Engineering"
+    "Chapter Lead / Engineering Manager"
   }
   #let default_subtitle = if lang == "ru" {
     "AI Transformation • агентная разработка ПО • системная инженерия"

@@ -1,6 +1,6 @@
 # Alexey Belyakov
 
-**Head of Engineering**
+**Chapter Lead / Engineering Manager**
 AI Transformation • Agentic Software Development • Systems Engineering
 
 Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/qqrm • GitHub: github.com/qqrm • Moscow · open to relocation
@@ -8,7 +8,7 @@ Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/q
 ## Summary
 Engineering leader specializing in AI transformation of software engineering organizations. 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%.
 
-I design AI-native engineering operating models that turn coding agents into a governed production delivery capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost controls and evidence-based acceptance. Most recently, I deliberately returned to a hands-on Staff Engineer role to validate this model on a production software-defined storage product, leading its C++ to Rust migration in a two-engineer team with agent-written code. My focus is scaling these practices across engineering organizations while retaining human accountability for architecture, reliability and delivery outcomes.
+I design AI-native engineering operating models that turn coding agents into a governed production delivery capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost controls and evidence-based acceptance. As Chapter Lead at a production software-defined storage vendor, I report directly to the CTO (CEO-2), lead engineering enablement for agentic delivery, and govern the product's C++ to Rust migration. LLM agents write the code; I own the operating model, architecture, verification, tooling adoption and delivery accountability. My focus is scaling these practices across engineering organizations while retaining deep hands-on technical judgment in systems engineering.
 
 Target roles: Head of Engineering, Director of Engineering, AI Engineering Transformation Lead, CTO in a product company.
 
@@ -22,7 +22,7 @@ Target roles: Head of Engineering, Director of Engineering, AI Engineering Trans
 **DevSecOps and AppSec:** supply-chain security, secret scanning, SAST, infrastructure and configuration linting, protected merge flow.
 
 ## How I work with coding agents
-- **Honest division of labor:** agents write all of the code in my current team; my work is the engineering system around them — from decomposition and contracts to verification and final acceptance. Accountability stays with the human.
+- **Honest division of labor:** agents write all of the code in my current engineering chapter; my work is the management and verification system around them — from decomposition and contracts to tooling, quality gates and final acceptance. Accountability stays with the human.
 - **Portable harness:** one operating model across harnesses; parallel agents isolated in disposable environments.
 - **Model-task fit:** model choice is the single largest factor in agent effectiveness.
 - **The boundary I push:** maximum delegation without losing quality or accountability — humans keep intent, constraints and accountability, not routine implementation.
@@ -31,10 +31,10 @@ Target roles: Head of Engineering, Director of Engineering, AI Engineering Trans
 
 ## Experience
 
-### Staff Engineer — Rust & Agentic Engineering • NDA
+### Chapter Lead — Rust & Agentic Engineering • NDA
 *July 2025 – Present*
 
-A Russian infrastructure software vendor (~300 people, name under NDA). Own the technical side of my domain — a production software-defined storage product — after completing its end-to-end migration from C++ to Rust. LLM agents wrote all of the code; architecture, execution model, acceptance and delivery were mine throughout.
+A Russian infrastructure software vendor (~300 people, name under NDA). Report directly to the CTO (CEO-2). Own the chapter's engineering operating model and the technical side of my domain — a production software-defined storage product — after completing its end-to-end migration from C++ to Rust. LLM agents wrote all of the code; architecture, agent orchestration, verification, tooling adoption, acceptance and delivery remained under my management.
 
 Key results:
 - **400k+ lines of code in the product after the C++→Rust migration** — all of it written by agents (the Rust core: ≈1.2M lines written in the first four months, rewrites included); executable behavioral-equivalence gates and performance budgets on production-critical workloads.
@@ -43,20 +43,19 @@ Key results:
 - **Governed agent operating model** — repository policies, isolated tasks, explicit budgets and stop conditions, independent review: architecture drift and gratuitous abstractions do not survive.
 - **Tiered verification** — MR and merge-train gates; scheduled differential, property-based, mutation, fuzz and formal checks, full-stack E2E and AppSec controls; durability scenarios (reopen/replay, crash windows, power loss, raw-device, integrity soaks) with explicit confidence boundaries.
 - **CI and lab platform** — GitLab fast lanes and full gates, disposable environments, shared compiler cache, exact merge-train validation; performance qualification on an isolated target: CPU/NUMA pinning, controlled I/O preflight, retained provenance, alternating Original/Rust runs, throughput and p99 latency budgets.
-- **Team** — the second engineer is now ready to own the migrated product; architecture, acceptance and delivery practices packaged for the company's next AI-first projects.
-- **Direct agent-tooling spend** — $1.2K for the entire migration (three $200/mo subscriptions across two engineers, two months) — two orders of magnitude below the token bills GitHub ($120K) and Bun ($165K) published for migrations of comparable scale (table below).
-- **Full cost including payroll** — ~$70K (~12 engineer-months × $5–6K + $1.2K of subscriptions) — less than GitHub and Bun spent on tokens alone; pre-agent migrations of this scale took years and were measured in millions (table below).
+- **Chapter enablement** — train engineers to work with coding agents, present migration practices, and introduce agentic delivery, systems-development improvements and supporting tools where they fit company workflows.
+- **Direct agent-tooling spend** — $2.4K for the entire migration: three $200/month subscriptions for four months.
 
-Comparison with published migrations — direct agent spend and full cost:
+Comparison with published migrations — direct agent and tooling spend:
 
-| Migration | Scale and timeline | Direct agent spend | Full cost |
-| --- | --- | --- | --- |
-| [Government system (published study)](https://research.vu.nl/files/229574141/Cost_driven_software_migration.pdf) | 4 years; 156 + 78 person-months; 95 of 126 use cases | \* | €5M (budget) |
-| [GitHub: Copilot runtime, TypeScript → Rust](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) | 430K lines of source → 800K+ lines of Rust; 14.5 weeks | ~$120K — actual token bill | >$130K — lower bound |
-| [Bun: Zig → Rust](https://bun.com/blog/bun-in-rust) | ~1M lines; up to 64 agents in parallel; full test suite green in 11 days | ~$165K — estimated at API rates | >$175K — lower bound |
-| **This migration: production software-defined storage, C++ → Rust** | **400K+ lines in the project; core — ≈1.2M lines in the first 4 months, rewrites included** | **$1.2K — actual subscriptions** | **~$70K — incl. payroll: ~12 eng-months × $5–6K + subscriptions** |
+| Migration | Scale and timeline | Direct agent and tooling spend |
+| --- | --- | --- |
+| [Government system (published study)](https://research.vu.nl/files/229574141/Cost_driven_software_migration.pdf) | 4 years; 156 + 78 person-months; 95 of 126 use cases | \* |
+| [GitHub: Copilot runtime, TypeScript → Rust](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) | 430K lines of source → 800K+ lines of Rust; 14.5 weeks | ~$120K — actual token bill |
+| [Bun: Zig → Rust](https://bun.com/blog/bun-in-rust) | ~1M lines; up to 64 agents in parallel; full test suite green in 11 days | ~$165K — estimated at API rates |
+| **This migration: production software-defined storage, C++ → Rust** | **400K+ lines in the project; core — ≈1.2M lines in the first 4 months, rewrites included** | **$2.4K — actual subscriptions (3 × 4 months × $200)** |
 
-\* Migration carried out without coding agents. Only direct agent spend is directly comparable; full budgets are almost never disclosed. Lower bounds for GitHub and Bun — published token spend plus publicly known engineer time (~3 weeks and ~11 days of one engineer) at ~$20K/mo.
+\* The government migration was carried out without coding agents, so direct agent spend is not applicable. Only direct tooling and token spend is compared here.
 
 **Stack:** Rust, C++, GitLab CI/CD and merge trains, Docker, Dev Containers, sccache, Cargo/xtask, cargo-nextest, proptest, cargo-mutants, cargo-fuzz, Kani, LikeC4/MCP, Claude Code, Codex, cargo-deny, OSV-Scanner, Semgrep, Trivy, Gitleaks.
 

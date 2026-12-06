@@ -72,8 +72,8 @@ impl Language {
 
     fn title(self) -> &'static str {
         match self {
-            Self::En => "Head of Engineering",
-            Self::Ru => "Руководитель разработки (Head of Engineering)",
+            Self::En => "Chapter Lead / Engineering Manager",
+            Self::Ru => "Chapter Lead / Engineering Manager",
         }
     }
 
