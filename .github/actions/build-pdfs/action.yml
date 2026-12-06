@@ -124,13 +124,13 @@ runs:
           local lang="$2"
           local expected_theme="$3"
           local headline="AI agents"
-          local cost="$2.4K"
+          local cost='$2.4K'
           local text
           local render_base
 
           if [[ "$lang" == ru ]]; then
             headline="ИИ-агенты"
-            cost="$2,4 тыс."
+            cost='$2,4 тыс.'
           fi
 
           text=$(pdftotext -f 1 -l 1 "$pdf" -) || return 1
