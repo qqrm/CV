@@ -142,8 +142,8 @@ jobs:
           set -euo pipefail
           trunk build --release --config Trunk.toml
           scripts/assemble_pages_dist.sh
-          mkdir -p pages-root
-          cp -a dist/. pages-root/
+          mkdir -p "$GITHUB_WORKSPACE/pages-root"
+          cp -a dist/. "$GITHUB_WORKSPACE/pages-root/"
 
       - name: Point preview sources at the /CV/new/ subpath
         working-directory: preview
@@ -189,9 +189,9 @@ jobs:
           set -euo pipefail
           trunk build --release --config Trunk.toml
           scripts/assemble_pages_dist.sh
-          mkdir -p pages-root/new
-          cp -a dist/. pages-root/new/
-          git rev-parse HEAD > pages-root/new/preview-sha.txt
+          mkdir -p "$GITHUB_WORKSPACE/pages-root/new"
+          cp -a dist/. "$GITHUB_WORKSPACE/pages-root/new/"
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/pages-root/new/preview-sha.txt"
 
       - name: Verify combined Pages tree
         shell: bash
