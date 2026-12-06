@@ -1,6 +1,44 @@
 use leptos::{mount::mount_to_body, prelude::*};
 use pulldown_cmark::{Options, Parser, html};
-use wasm_bindgen::prelude::wasm_bindgen;
+use wasm_bindgen::{JsValue, prelude::{Closure, wasm_bindgen}};
+
+// Theme switch expands the new theme as a circular wave from the toggle button
+// (View Transitions API). Falls back to an instant switch when the API is
+// unavailable or the user prefers reduced motion.
+#[wasm_bindgen(inline_js = r#"
+export function start_theme_wave(button, apply) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof document.startViewTransition !== 'function' || reduced) {
+        apply();
+        return;
+    }
+    const rect = button.getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top + rect.height / 2);
+    const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+    );
+    document.startViewTransition(() => apply()).ready.then(() => {
+        document.documentElement.animate(
+            {
+                clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${radius}px at ${x}px ${y}px)`,
+                ],
+            },
+            {
+                duration: 520,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                pseudoElement: '::view-transition-new(root)',
+            },
+        );
+    }).catch(() => {});
+}
+"#)]
+extern "C" {
+    fn start_theme_wave(button: &JsValue, apply: &JsValue);
+}
 
 const CV_MARKDOWN_EN: &str = include_str!("../profiles/cv/en/CV.MD");
 const CV_MARKDOWN_RU: &str = include_str!("../profiles/cv/ru/CV_RU.MD");
@@ -83,17 +121,15 @@ impl Language {
 
     fn subtitle(self) -> &'static str {
         match self {
-            Self::En => "AI-agent adoption • Production proof • Engineering leadership",
+            Self::En => "AI-agent adoption • Production delivery • Engineering leadership",
             Self::Ru => "Внедрение ИИ-агентов • Результаты в production • Инженерное лидерство",
         }
     }
 
-    fn download_label(self, theme: Theme) -> &'static str {
-        match (self, theme) {
-            (Self::En, Theme::Light) => "PDF — light",
-            (Self::En, Theme::Dark) => "PDF — dark",
-            (Self::Ru, Theme::Light) => "PDF — светлый",
-            (Self::Ru, Theme::Dark) => "PDF — тёмный",
+    fn download_label(self) -> &'static str {
+        match self {
+            Self::En => "Download PDF",
+            Self::Ru => "Скачать PDF",
         }
     }
 
@@ -135,8 +171,8 @@ impl Language {
                 headline_second: "write all the code.",
                 headline_accent: "I own production.",
                 statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
-                record_label: "Production proof — C++ → Rust",
-                leadership: "Engineering leadership: ₽280M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
+                record_label: "Selected highlights — C++ → Rust",
+                leadership: "Engineering leadership: ₽260M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
                 proof: [
                     ProofPoint {
                         value: "400K+",
@@ -157,8 +193,8 @@ impl Language {
                 headline_second: "пишут весь код.",
                 headline_accent: "Я отвечаю за production.",
                 statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
-                record_label: "Production-доказательства — C++ → Rust",
-                leadership: "Инженерное лидерство: контракт 280 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
+                record_label: "Избранные результаты — C++ → Rust",
+                leadership: "Инженерное лидерство: контракт 260 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
                 proof: [
                     ProofPoint {
                         value: "400K+",
@@ -325,10 +361,14 @@ pub fn App() -> impl IntoView {
             <button
                 class="theme-toggle"
                 aria-label=move || theme.get().toggle_label(language.get())
-                on:click=move |_| {
+                on:click=move |event| {
                     let next_theme = theme.get().toggle();
-                    set_theme.set(next_theme);
-                    persist_theme(next_theme);
+                    let button = event.target().map(JsValue::from).unwrap_or_default();
+                    let apply = Closure::once_into_js(move || {
+                        set_theme.set(next_theme);
+                        persist_theme(next_theme);
+                    });
+                    start_theme_wave(&button, &apply);
                 }
             >
                 {move || match theme.get() {
@@ -393,11 +433,8 @@ pub fn App() -> impl IntoView {
                     </nav>
 
                     <div class="actions">
-                        <a class="button pdf-light" href=move || pdf_href(language.get(), Theme::Light)>
-                            {move || language.get().download_label(Theme::Light)}
-                        </a>
-                        <a class="secondary-button pdf-dark" href=move || pdf_href(language.get(), Theme::Dark)>
-                            {move || language.get().download_label(Theme::Dark)}
+                        <a class="button pdf-download" href=move || pdf_href(language.get(), theme.get())>
+                            {move || language.get().download_label()}
                         </a>
                         <a
                             class="secondary-button"
@@ -508,8 +545,24 @@ mod tests {
     fn visible_theme_and_pdf_labels_are_localized() {
         assert_eq!(Theme::Light.toggle_text(Language::En), "Dark theme");
         assert_eq!(Theme::Dark.toggle_text(Language::Ru), "Светлая тема");
-        assert_eq!(Language::En.download_label(Theme::Light), "PDF — light");
-        assert_eq!(Language::Ru.download_label(Theme::Dark), "PDF — тёмный");
+        assert_eq!(Language::En.download_label(), "Download PDF");
+        assert_eq!(Language::Ru.download_label(), "Скачать PDF");
+    }
+
+    #[test]
+    fn hero_highlights_are_renamed_and_use_the_real_contract_value() {
+        assert_eq!(
+            Language::En.hero().record_label,
+            "Selected highlights — C++ → Rust"
+        );
+        assert_eq!(
+            Language::Ru.hero().record_label,
+            "Избранные результаты — C++ → Rust"
+        );
+        assert!(Language::En.hero().leadership.contains("₽260M"));
+        assert!(Language::Ru.hero().leadership.contains("260 млн ₽"));
+        assert!(!Language::En.hero().leadership.contains("280"));
+        assert!(!Language::Ru.hero().leadership.contains("280"));
     }
 
     #[test]

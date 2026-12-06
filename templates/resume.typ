@@ -55,7 +55,7 @@
   #let default_subtitle = if lang == "ru" {
     "Внедрение ИИ-агентов • Результаты в production • Инженерное лидерство"
   } else {
-    "AI-agent adoption • Production proof • Engineering leadership"
+    "AI-agent adoption • Production delivery • Engineering leadership"
   }
   #let title = if title == none { default_title } else { title }
   #let subtitle = if subtitle == none { default_subtitle } else { subtitle }
@@ -65,8 +65,8 @@
       headline_second: "пишут весь код.",
       headline_accent: "Я отвечаю за production.",
       statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
-      leadership: "Инженерное лидерство: контракт 280 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
-      record: "Production-доказательства — C++ → Rust",
+      leadership: "Инженерное лидерство: контракт 260 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
+      record: "Избранные результаты — C++ → Rust",
       loc_label: "Строк в промышленном проекте после миграции — весь код написали агенты",
       time: "4 месяца",
       time_label: "≈1,2 млн строк Rust с учётом переписываний",
@@ -79,8 +79,8 @@
       headline_second: "write all the code.",
       headline_accent: "I own production.",
       statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
-      leadership: "Engineering leadership: ₽280M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
-      record: "Production proof — C++ → Rust",
+      leadership: "Engineering leadership: ₽260M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
+      record: "Selected highlights — C++ → Rust",
       loc_label: "Lines in the migrated production project — every line written by agents",
       time: "4 months",
       time_label: "≈1.2M Rust lines written, rewrites included",

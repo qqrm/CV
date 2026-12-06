@@ -766,6 +766,23 @@ a {
     }
 }
 
+/* Theme switch wave: the new theme expands from the toggle button as a
+   circle while the old theme stays static underneath (driven from
+   start_theme_wave in src/lib.rs). */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -1,14 +1,14 @@
 # Alexey Belyakov
 
 **Head of Engineering — AI Agents in Production**
-AI-agent adoption • Production proof • Engineering leadership
+AI-agent adoption • Production delivery • Engineering leadership
 
 Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/qqrm • GitHub: github.com/qqrm • Moscow · open to relocation
 
 ## Summary
-Head of Engineering who turns AI-agent adoption into a governed production capability — with measurable proof, not slideware. Generating code is cheap; only uncompromising engineering creates value. My operating model combines task decomposition, explicit contracts, orchestration, independent verification, security and evidence-based acceptance. As Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I trained engineers to work with agents and governed delivery where LLM agents write all of the code. Production proof: a full C++→Rust migration of a software-defined storage product, 400K+ LOC in the migrated project, ≈1.2M Rust lines written in the first four months including rewrites, and $2.4K in direct tooling spend (3 subscriptions × 4 months × $200). My focus is leading AI-first engineering teams and scaling these practices across engineering organizations, while retaining deep hands-on technical judgment in systems engineering.
+Head of Engineering who turns AI-agent adoption into a governed production capability — with measurable proof, not slideware. Generating code is cheap; only uncompromising engineering creates value. My operating model combines task decomposition, explicit contracts, orchestration, independent verification, security and evidence-based acceptance. As Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I trained engineers to work with agents and governed delivery where LLM agents write all of the code. Selected highlights: a full C++→Rust migration of a software-defined storage product, 400K+ LOC in the migrated project, ≈1.2M Rust lines written in the first four months including rewrites, and $2.4K in direct tooling spend (3 subscriptions × 4 months × $200). My focus is leading AI-first engineering teams and scaling these practices across engineering organizations, while retaining deep hands-on technical judgment in systems engineering.
 
-Engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽280M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
+Engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽260M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
 
 Target roles: Head of Engineering, Director of Engineering, Engineering Manager of AI-first teams, AI Engineering Transformation Lead, CTO in a product company.
 
@@ -62,7 +62,7 @@ Direct agent tooling spend — against published industry cases:
 ### Head of Development • Inline Group
 *March 2023 – July 2025*
 
-Created ASEZ 2.0 — an enterprise e-procurement system for a large state-owned enterprise customer (oil & gas), contract value ₽280M — and delivered it on a tight deadline: built the team from scratch, set up the engineering process, and took the product from a single planning module to twenty modules, release and production, where it runs to this day. Organization of up to 45 specialists and 5+ cross-functional teams through team and tech leads; owned technical strategy, architecture, development and infrastructure budget, TCO and cost optimization.
+Created ASEZ 2.0 — an enterprise e-procurement system for a large state-owned enterprise customer (oil & gas), contract value ₽260M — and delivered it on a tight deadline: built the team from scratch, set up the engineering process, and took the product from a single planning module to twenty modules, release and production, where it runs to this day. Organization of up to 45 specialists and 5+ cross-functional teams through team and tech leads; owned technical strategy, architecture, development and infrastructure budget, TCO and cost optimization.
 
 Key results:
 - **Engineering from scratch** — service ownership, architecture review, release-readiness rules, technical decision loop; implemented Agile, Scrum and Kanban; made key hires and grew tech leads.

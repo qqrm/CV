@@ -303,11 +303,13 @@ async function main() {
             assert.equal(await page.locator('.theme-toggle-label').textContent(), expectedToggle[theme]);
             assert.equal(await page.locator('.theme-toggle').isVisible(), true);
             assert.equal(await page.locator('.hero img').count(), 0, 'The web hero must stay dog-free');
-            for (const variant of ['light', 'dark']) {
-              const link = page.locator(`.pdf-${variant}`);
-              await link.waitFor({ state: 'visible' });
-              assert.equal(await link.getAttribute('href'), expectedHrefs[variant]);
-            }
+            const link = page.locator('.pdf-download');
+            await link.waitFor({ state: 'visible' });
+            assert.equal(
+              await link.getAttribute('href'),
+              expectedHrefs[theme],
+              'the single PDF button must follow the active theme',
+            );
             const icon = await page.locator('.theme-toggle img').getAttribute('src');
             assert.ok(icon.endsWith(`/CV/${theme === 'light' ? 'moon' : 'sun'}.svg`));
             const dimensions = await page.evaluate(() => ({
@@ -319,8 +321,8 @@ async function main() {
 
           await open(page, cvPath(lang));
           await assertCvState('light');
-          for (const variant of ['light', 'dark']) {
-            const response = await page.request.get(`${origin}${expectedHrefs[variant]}`);
+          for (const pdf of Object.values(expectedHrefs)) {
+            const response = await page.request.get(`${origin}${pdf}`);
             assert.equal(response.status(), 200);
             assert.match(response.headers()['content-type'] || '', /^application\/pdf/);
             assert.equal((await response.body()).subarray(0, 4).toString(), '%PDF');
@@ -334,7 +336,7 @@ async function main() {
           await assertCvState('dark');
           await screenshot(page, `cv-${lang}-${width}-dark.png`);
           assert.deepEqual(requests.filter((url) => url.includes('avatar.jpg')), []);
-          return { lang, width, persistedTheme: 'dark', pdfVariants: 2 };
+          return { lang, width, persistedTheme: 'dark', pdfFollowsTheme: true };
         });
       }
     }
