@@ -124,11 +124,13 @@ runs:
           local lang="$2"
           local expected_theme="$3"
           local headline="AI agents"
+          local cost="$2.4K"
           local text
           local render_base
 
           if [[ "$lang" == ru ]]; then
             headline="ИИ-агенты"
+            cost="$2,4 тыс."
           fi
 
           text=$(pdftotext -f 1 -l 1 "$pdf" -) || return 1
@@ -136,6 +138,8 @@ runs:
             || { echo "Missing first-page AI-agent production proof in $pdf" >&2; return 1; }
           grep -Fq "$headline" <<<"$text" \
             || { echo "Missing localized AI-agent headline in $pdf" >&2; return 1; }
+          grep -Fq "$cost" <<<"$text" \
+            || { echo "Missing or incorrectly escaped localized tooling cost in $pdf" >&2; return 1; }
 
           pdfimages -f 1 -l 1 -list "$pdf" | awk '
             $1 == 1 && $3 == "image" && $4 >= 100 && $5 >= 100 { found = 1 }
@@ -204,6 +208,8 @@ runs:
         AI agents
 
         400K+
+
+        \$2.4K
         TYPST
         "$RUNNER_TEMP/typst-bin/typst" compile \
           --root . --font-path content/fonts \

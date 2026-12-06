@@ -70,7 +70,7 @@
       loc_label: "Строк в промышленном проекте после миграции — весь код написали агенты",
       time: "4 месяца",
       time_label: "≈1,2 млн строк Rust с учётом переписываний",
-      cost: "\$2,4 тыс.",
+      cost: "$2,4 тыс.",
       cost_label: "Только прямые затраты на инструменты: 3 подписки × 4 месяца × $200",
     )
   } else {
@@ -84,7 +84,7 @@
       loc_label: "Lines in the migrated production project — every line written by agents",
       time: "4 months",
       time_label: "≈1.2M Rust lines written, rewrites included",
-      cost: "\$2.4K",
+      cost: "$2.4K",
       cost_label: "Direct tooling spend only: 3 subscriptions × 4 months × $200",
     )
   }
