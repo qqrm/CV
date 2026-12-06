@@ -17,6 +17,17 @@ struct ContactLabels {
     linkedin: &'static str,
 }
 
+struct PipelineCopy {
+    label: &'static str,
+    legacy: &'static str,
+    legacy_detail: &'static str,
+    agents: &'static str,
+    agents_detail: &'static str,
+    production: &'static str,
+    production_detail: &'static str,
+    gates: [&'static str; 4],
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Language {
     En,
@@ -80,6 +91,20 @@ impl Language {
         }
     }
 
+    fn contact_navigation_label(self) -> &'static str {
+        match self {
+            Self::En => "Contact links",
+            Self::Ru => "Контактные ссылки",
+        }
+    }
+
+    fn avatar_alt(self) -> &'static str {
+        match self {
+            Self::En => "Alexey Belyakov",
+            Self::Ru => "Алексей Беляков",
+        }
+    }
+
     fn pdf_prefix(self) -> &'static str {
         match self {
             Self::En => "en",
@@ -100,6 +125,31 @@ impl Language {
                 email: "Email",
                 telegram: "Telegram",
                 linkedin: "LinkedIn",
+            },
+        }
+    }
+
+    fn pipeline(self) -> PipelineCopy {
+        match self {
+            Self::En => PipelineCopy {
+                label: "Production migration, governed end to end",
+                legacy: "Legacy C++",
+                legacy_detail: "Frozen as the semantic oracle",
+                agents: "Agent pipeline",
+                agents_detail: "Contracts, isolated tasks, independent review",
+                production: "Rust production",
+                production_detail: "400K+ LOC with retained acceptance evidence",
+                gates: ["oracle", "CI", "performance", "acceptance"],
+            },
+            Self::Ru => PipelineCopy {
+                label: "Промышленная миграция под контролем на всём пути",
+                legacy: "Legacy C++",
+                legacy_detail: "Зафиксирован как семантический эталон",
+                agents: "Агентный конвейер",
+                agents_detail: "Контракты, изолированные задачи, независимое ревью",
+                production: "Rust в производстве",
+                production_detail: "400K+ строк и сохранённые доказательства приёмки",
+                gates: ["эталон", "CI", "производительность", "приёмка"],
             },
         }
     }
@@ -285,37 +335,67 @@ pub fn App() -> impl IntoView {
             </button>
         </div>
 
-        <main class="page">
+        <main class="page cv-page">
             <header class="hero">
-                <h1>{move || language.get().name()}</h1>
-                <p class="role-title">{move || language.get().title()}</p>
-                <p class="hero-subtitle">{move || language.get().subtitle()}</p>
-                <div class="avatar-wrapper">
-                    <img class="avatar" src=AVATAR_SRC alt="Alexey Belyakov" />
-                </div>
-                <div class="contact-actions">
-                    <a class="pill" href=ContactUrls::GITHUB target="_blank" rel="noopener">{move || contact_labels().github}</a>
-                    <a class="pill" href=ContactUrls::EMAIL>{move || contact_labels().email}</a>
-                    <a class="pill" href=ContactUrls::TELEGRAM target="_blank" rel="noopener">{move || contact_labels().telegram}</a>
-                    <a class="pill" href=ContactUrls::LINKEDIN target="_blank" rel="noopener">{move || contact_labels().linkedin}</a>
-                </div>
-                <div class="actions">
-                    <a class="button" href=pdf_href>{move || language.get().download_label()}</a>
-                    <a
-                        class="pill"
-                        href=move || language.get().services_path()
-                        hreflang=move || language.get().pdf_prefix()
-                        lang=move || match language.get() {
-                            Language::En => "en",
-                            Language::Ru => "ru",
-                        }
-                    >
-                        {move || match language.get() {
-                            Language::En => "B2B services",
-                            Language::Ru => "Услуги для бизнеса",
-                        }}
-                    </a>
-                </div>
+                <section class="hero-identity" aria-labelledby="candidate-name">
+                    <div class="identity-row">
+                        <img class="avatar" src=AVATAR_SRC alt=move || language.get().avatar_alt() />
+                        <div class="identity-copy">
+                            <h1 id="candidate-name">{move || language.get().name()}</h1>
+                            <p class="role-title">{move || language.get().title()}</p>
+                            <p class="hero-subtitle">{move || language.get().subtitle()}</p>
+                        </div>
+                    </div>
+
+                    <nav class="contact-actions" aria-label=move || language.get().contact_navigation_label()>
+                        <a class="contact-link" href=ContactUrls::GITHUB target="_blank" rel="noopener">{move || contact_labels().github}</a>
+                        <a class="contact-link" href=ContactUrls::EMAIL>{move || contact_labels().email}</a>
+                        <a class="contact-link" href=ContactUrls::TELEGRAM target="_blank" rel="noopener">{move || contact_labels().telegram}</a>
+                        <a class="contact-link" href=ContactUrls::LINKEDIN target="_blank" rel="noopener">{move || contact_labels().linkedin}</a>
+                    </nav>
+
+                    <div class="actions">
+                        <a class="button" href=pdf_href>{move || language.get().download_label()}</a>
+                        <a
+                            class="secondary-button"
+                            href=move || language.get().services_path()
+                            hreflang=move || language.get().pdf_prefix()
+                            lang=move || match language.get() {
+                                Language::En => "en",
+                                Language::Ru => "ru",
+                            }
+                        >
+                            {move || match language.get() {
+                                Language::En => "B2B services",
+                                Language::Ru => "Услуги для бизнеса",
+                            }}
+                        </a>
+                    </div>
+                </section>
+
+                <section class="pipeline-panel" aria-label=move || language.get().pipeline().label>
+                    <p class="pipeline-label">{move || language.get().pipeline().label}</p>
+                    <ol class="pipeline-flow">
+                        <li>
+                            <span class="pipeline-node">{move || language.get().pipeline().legacy}</span>
+                            <span class="pipeline-detail">{move || language.get().pipeline().legacy_detail}</span>
+                        </li>
+                        <li>
+                            <span class="pipeline-node">{move || language.get().pipeline().agents}</span>
+                            <span class="pipeline-detail">{move || language.get().pipeline().agents_detail}</span>
+                        </li>
+                        <li>
+                            <span class="pipeline-node">{move || language.get().pipeline().production}</span>
+                            <span class="pipeline-detail">{move || language.get().pipeline().production_detail}</span>
+                        </li>
+                    </ol>
+                    <div class="pipeline-gates">
+                        <span>{move || language.get().pipeline().gates[0]}</span>
+                        <span>{move || language.get().pipeline().gates[1]}</span>
+                        <span>{move || language.get().pipeline().gates[2]}</span>
+                        <span>{move || language.get().pipeline().gates[3]}</span>
+                    </div>
+                </section>
             </header>
 
             <section class="content">
@@ -379,6 +459,14 @@ mod tests {
         assert_eq!(Theme::from_storage_value("dark"), Some(Theme::Dark));
         assert_eq!(Theme::from_storage_value(""), None);
         assert_eq!(Theme::from_storage_value("system"), None);
+    }
+
+    #[test]
+    fn pipeline_copy_is_localized() {
+        assert_eq!(Language::En.pipeline().production, "Rust production");
+        assert_eq!(Language::En.pipeline().gates[3], "acceptance");
+        assert_eq!(Language::Ru.pipeline().production, "Rust в производстве");
+        assert_eq!(Language::Ru.pipeline().gates[3], "приёмка");
     }
 
     #[test]
