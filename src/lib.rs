@@ -132,24 +132,24 @@ impl Language {
     fn pipeline(self) -> PipelineCopy {
         match self {
             Self::En => PipelineCopy {
-                label: "Production migration, governed end to end",
-                legacy: "Legacy C++",
-                legacy_detail: "Frozen as the semantic oracle",
+                label: "AI in development: better, faster, cheaper — at scale",
+                legacy: "Operating model",
+                legacy_detail: "Decomposition, contracts, governance",
                 agents: "Agent pipeline",
-                agents_detail: "Contracts, isolated tasks, independent review",
-                production: "Rust production",
-                production_detail: "400K+ LOC with retained acceptance evidence",
-                gates: ["oracle", "CI", "performance", "acceptance"],
+                agents_detail: "Orchestration, isolated tasks, independent review",
+                production: "Proven in production",
+                production_detail: "400K+ LOC delivered by agents for $2.4K",
+                gates: ["quality", "speed", "cost", "evidence"],
             },
             Self::Ru => PipelineCopy {
-                label: "Промышленная миграция под контролем на всём пути",
-                legacy: "Legacy C++",
-                legacy_detail: "Зафиксирован как семантический эталон",
+                label: "ИИ в разработке: качественно, быстро, дёшево — и в масштабе",
+                legacy: "Операционная модель",
+                legacy_detail: "Декомпозиция, контракты, управление",
                 agents: "Агентный конвейер",
-                agents_detail: "Контракты, изолированные задачи, независимое ревью",
-                production: "Rust в производстве",
-                production_detail: "400K+ строк и сохранённые доказательства приёмки",
-                gates: ["эталон", "CI", "производительность", "приёмка"],
+                agents_detail: "Оркестрация, изолированные задачи, независимое ревью",
+                production: "Доказано в производстве",
+                production_detail: "400K+ строк агентным кодом за $2,4 тыс.",
+                gates: ["качество", "скорость", "стоимость", "доказательства"],
             },
         }
     }

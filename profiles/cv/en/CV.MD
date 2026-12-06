@@ -8,7 +8,7 @@ Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/q
 ## Summary
 Engineering leader specializing in AI transformation of software engineering organizations. 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%.
 
-I design AI-native engineering operating models that turn coding agents into a governed production delivery capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost controls and evidence-based acceptance. As Chapter Lead at a production software-defined storage vendor, I report directly to the CTO (CEO-2), lead engineering enablement for agentic delivery, and govern the product's C++ to Rust migration. LLM agents write the code; I own the operating model, architecture, verification, tooling adoption and delivery accountability. My focus is scaling these practices across engineering organizations while retaining deep hands-on technical judgment in systems engineering.
+I implement AI in software development so it delivers better, faster and cheaper — and scale that across engineering organizations. My operating model turns coding agents into a governed production capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost control and evidence-based acceptance. This is proven in production, not in slideware: as Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I built the chapter's agentic delivery model, trained engineers to work with agents, and governed delivery where LLM agents write all of the code — including a full C++→Rust migration of a production software-defined storage product (400K+ LOC, $2.4K total tooling spend). My focus is scaling these practices across engineering organizations while retaining deep hands-on technical judgment in systems engineering.
 
 Target roles: Head of Engineering, Director of Engineering, AI Engineering Transformation Lead, CTO in a product company.
 
@@ -34,7 +34,7 @@ Target roles: Head of Engineering, Director of Engineering, AI Engineering Trans
 ### Chapter Lead — Rust & Agentic Engineering • NDA
 *July 2025 – Present*
 
-A Russian infrastructure software vendor (~300 people, name under NDA). Report directly to the CTO (CEO-2). Own the chapter's engineering operating model and the technical side of my domain — a production software-defined storage product — after completing its end-to-end migration from C++ to Rust. LLM agents wrote all of the code; architecture, agent orchestration, verification, tooling adoption, acceptance and delivery remained under my management.
+A Russian infrastructure software vendor (~300 people, name under NDA). Report directly to the CTO (CEO-2). Own the chapter's engineering operating model: agentic delivery, verification, tooling adoption and engineer enablement. LLM agents write all of the code; architecture, orchestration, acceptance and delivery remain under my management. One proof point: the domain product — production software-defined storage — was migrated end-to-end from C++ to Rust under this model.
 
 Key results:
 - **400k+ lines of code in the product after the C++→Rust migration** — all of it written by agents (the Rust core: ≈1.2M lines written in the first four months, rewrites included); executable behavioral-equivalence gates and performance budgets on production-critical workloads.
@@ -43,10 +43,10 @@ Key results:
 - **Governed agent operating model** — repository policies, isolated tasks, explicit budgets and stop conditions, independent review: architecture drift and gratuitous abstractions do not survive.
 - **Tiered verification** — MR and merge-train gates; scheduled differential, property-based, mutation, fuzz and formal checks, full-stack E2E and AppSec controls; durability scenarios (reopen/replay, crash windows, power loss, raw-device, integrity soaks) with explicit confidence boundaries.
 - **CI and lab platform** — GitLab fast lanes and full gates, disposable environments, shared compiler cache, exact merge-train validation; performance qualification on an isolated target: CPU/NUMA pinning, controlled I/O preflight, retained provenance, alternating Original/Rust runs, throughput and p99 latency budgets.
-- **Chapter enablement** — train engineers to work with coding agents, present migration practices, and introduce agentic delivery, systems-development improvements and supporting tools where they fit company workflows.
+- **Chapter enablement** — train engineers to work with coding agents, present agentic delivery practices, and introduce systems-development improvements and supporting tools where they fit company workflows.
 - **Direct agent-tooling spend** — $2.4K for the entire migration: three $200/month subscriptions for four months.
 
-Comparison with published migrations — direct agent and tooling spend:
+What agentic delivery costs — against published industry cases:
 
 | Migration | Scale and timeline | Direct agent and tooling spend |
 | --- | --- | --- |
