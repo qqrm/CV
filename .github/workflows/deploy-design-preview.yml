@@ -216,3 +216,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        # pages_build_version derives from GITHUB_SHA, so every attempt gets a
+        # fresh deployment id — a failed deployment id is never reused.
