@@ -41,7 +41,7 @@ The current role title and subtitle are kept in the top-level hero/header area. 
 - Web: `src/lib.rs` leads with AI-agent adoption and production evidence. The dog portrait is intentionally removed from the web, PDFs, distribution assets and social metadata; do not reintroduce it.
 - Web markdown rendering strips the raw Markdown heading/title area up to the first `##` section, so the Markdown can retain title/subtitle text for LLM parsing without duplicating it in the rendered site.
 - Pages output includes static machine-readable artifacts: `/cv.md`, `/cv_ru.md`, `/cv.txt`, `/cv_ru.txt`, `/cv.html`, `/cv_ru.html`, and `/llms.txt`.
-- CI: `.github/actions/build-pdfs/action.yml` installs Noto Sans and Liberation Sans, and tries to install Inter. The Typst font stack is Inter-first with Noto Sans as the main Cyrillic fallback.
+- CI: `.github/actions/build-pdfs/action.yml` validates the bundled Noto Sans fonts. The Typst font stack is Libertinus Serif with Noto Sans fallback for Cyrillic rendering.
 
 ## Content changes
 The English and Russian CVs are written around five signals:

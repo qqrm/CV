@@ -104,9 +104,9 @@
     )[
       #set text(size: 10.2pt, weight: "bold", fill: palette.text)
       #if lang == "ru" [
-        400K+ строк написаны агентами · 4 месяца · $2,4 тыс. прямых затрат на инструменты
+        400K+ строк написаны агентами · 4 месяца · \$2,4 тыс. прямых затрат на инструменты
       ] else [
-        400K+ agent-written LOC · 4 months · $2.4K direct tooling spend
+        400K+ agent-written LOC · 4 months · \$2.4K direct tooling spend
       ]
     ]
   ]
