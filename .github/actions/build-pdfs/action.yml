@@ -234,3 +234,57 @@ runs:
           exit 1
         fi
         echo "PASS theme self-test: validator rejected the mismatched theme"
+
+    - name: Validate software factory positioning and competencies
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        normalize_text() {
+          python3 -c 'import re, sys; print(re.sub(r"\s+", " ", sys.stdin.read()))'
+        }
+
+        for lang in en ru; do
+          if [[ "$lang" == en ]]; then
+            factory='Agents for application, platform, infrastructure, test, security and reliability engineering'
+            contract='₽260M'
+            required=(
+              'AI-native software factory'
+              'DevOps and Platform Engineering'
+              'SRE, monitoring and observability'
+              'Quality Engineering and test automation'
+              'Performance and Reliability Engineering'
+              'Software factory scope'
+            )
+          else
+            factory='Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности'
+            contract='260 млн ₽'
+            required=(
+              'AI-native software factory'
+              'DevOps и Platform Engineering'
+              'SRE, мониторинг и observability'
+              'Quality Engineering и test automation'
+              'Performance и Reliability Engineering'
+              'Масштаб software factory'
+            )
+          fi
+
+          for theme in light dark; do
+            pdf="typst/$lang/Belyakov_${lang}_${theme}.pdf"
+            first_page=$(pdftotext -f 1 -l 1 "$pdf" - | normalize_text)
+            for phrase in 'AI-native Software Factory' "$factory" "$contract"; do
+              grep -Fq "$phrase" <<<"$first_page" \
+                || { echo "Missing software-factory hero phrase '$phrase' in $pdf" >&2; exit 1; }
+            done
+
+            whole_document=$(pdftotext "$pdf" - | normalize_text)
+            for phrase in "${required[@]}"; do
+              grep -Fq "$phrase" <<<"$whole_document" \
+                || { echo "Missing software-factory competency '$phrase' in $pdf" >&2; exit 1; }
+            done
+            if grep -Fq '280' <<<"$whole_document"; then
+              echo "Stale contract value found in $pdf" >&2
+              exit 1
+            fi
+          done
+        done

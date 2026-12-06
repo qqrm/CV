@@ -47,16 +47,8 @@
   #show link: set text(fill: palette.link)
   #let default_name = if lang == "ru" { "Алексей Беляков" } else { "Alexey Belyakov" }
   #let name = if name == none { default_name } else { name }
-  #let default_title = if lang == "ru" {
-    "Head of Engineering — ИИ-агенты в production"
-  } else {
-    "Head of Engineering — AI Agents in Production"
-  }
-  #let default_subtitle = if lang == "ru" {
-    "Внедрение ИИ-агентов • Результаты в production • Инженерное лидерство"
-  } else {
-    "AI-agent adoption • Production delivery • Engineering leadership"
-  }
+  #let default_title = "Head of Engineering — AI-native Software Factory"
+  #let default_subtitle = "Agentic SDLC • DevOps • DevSecOps/AppSec • SRE"
   #let title = if title == none { default_title } else { title }
   #let subtitle = if subtitle == none { default_subtitle } else { subtitle }
   #let copy = if lang == "ru" {
@@ -65,8 +57,9 @@
       headline_second: "пишут весь код.",
       headline_accent: "Я отвечаю за production.",
       statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
+      factory: "Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности",
       leadership: "Инженерное лидерство: контракт 260 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
-      record: "Избранные результаты — C++ → Rust",
+      record: "Software factory: доказательства — C++ → Rust",
       loc_label: "Строк в промышленном проекте после миграции — весь код написали агенты",
       time: "4 месяца",
       time_label: "≈1,2 млн строк Rust с учётом переписываний",
@@ -79,8 +72,9 @@
       headline_second: "write all the code.",
       headline_accent: "I own production.",
       statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
+      factory: "Agents for application, platform, infrastructure, test, security and reliability engineering",
       leadership: "Engineering leadership: ₽260M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
-      record: "Selected highlights — C++ → Rust",
+      record: "Software factory proof — C++ → Rust",
       loc_label: "Lines in the migrated production project — every line written by agents",
       time: "4 months",
       time_label: "≈1.2M Rust lines written, rewrites included",
@@ -135,7 +129,10 @@
         #v(12pt)
         #set text(fill: hero_text, size: 7.8pt, weight: "regular")
         #copy.statement
-        #v(9pt)
+        #v(7pt)
+        #set text(fill: lime, size: 6.4pt, weight: "bold")
+        #copy.factory
+        #v(7pt)
         #line(length: 100%, stroke: 0.5pt + rgb("#3a3e48"))
         #v(6pt)
         #set text(fill: hero_muted, size: 6.4pt)

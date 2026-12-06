@@ -287,7 +287,7 @@ async function main() {
     }
 
     for (const lang of ['en', 'ru']) {
-      for (const width of [375, 1440]) {
+      for (const width of [320, 375, 1440]) {
         await check(`cv-${lang}-${width}`, width, 'light', async (page, requests) => {
           const expectedHrefs = {
             light: `/CV/Belyakov_${lang}_light.pdf`,
@@ -296,12 +296,34 @@ async function main() {
           const expectedToggle = lang === 'en'
             ? { light: 'Dark theme', dark: 'Light theme' }
             : { light: 'Тёмная тема', dark: 'Светлая тема' };
+          const expectedFactory = lang === 'en' ? {
+            keywords: 'Agents for application, platform, infrastructure, test, security and reliability engineering',
+            record: 'Software factory proof — C++ → Rust',
+            contract: '₽260M',
+            bodyTerms: ['AI-native software factory', 'Quality Engineering', 'coverage gates', 'Reliability Engineering'],
+          } : {
+            keywords: 'Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности',
+            record: 'Software factory: доказательства — C++ → Rust',
+            contract: '260 млн ₽',
+            bodyTerms: ['AI-native software factory', 'Quality Engineering', 'coverage gates', 'Reliability Engineering'],
+          };
           const assertCvState = async (theme) => {
             await page.locator('.hero-headline').waitFor();
             await page.waitForFunction((expected) => document.documentElement.dataset.theme === expected, theme);
             assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
             assert.equal(await page.locator('.theme-toggle-label').textContent(), expectedToggle[theme]);
             assert.equal(await page.locator('.theme-toggle').isVisible(), true);
+            assert.equal(
+              await page.locator('.role-title').textContent(),
+              'Head of Engineering — AI-native Software Factory',
+            );
+            assert.equal(
+              await page.locator('.hero-subtitle').textContent(),
+              'Agentic SDLC • DevOps • DevSecOps/AppSec • SRE',
+            );
+            assert.equal(await page.locator('.factory-keywords').textContent(), expectedFactory.keywords);
+            assert.equal(await page.locator('.record-title').textContent(), expectedFactory.record);
+            assert.match(await page.locator('.leadership-line').textContent(), new RegExp(expectedFactory.contract));
             assert.equal(await page.locator('.hero img').count(), 0, 'The web hero must stay dog-free');
             const link = page.locator('.pdf-download');
             await link.waitFor({ state: 'visible' });
@@ -320,6 +342,11 @@ async function main() {
           };
 
           await open(page, cvPath(lang));
+          const bodyText = await page.locator('.cv').innerText();
+          for (const term of expectedFactory.bodyTerms) {
+            assert.ok(bodyText.includes(term), `Missing ${term} in rendered ${lang} CV`);
+          }
+          assert.ok(!bodyText.includes('280'), 'Stale contract value must not return');
           await assertCvState('light');
           for (const pdf of Object.values(expectedHrefs)) {
             const response = await page.request.get(`${origin}${pdf}`);
@@ -350,7 +377,7 @@ async function main() {
     results.failed = results.checks.filter((check) => !check.passed).length;
     await fs.writeFile(path.join(output, 'results.json'), `${JSON.stringify(results, null, 2)}\n`);
     console.log(`Browser QA: ${results.passed} passed, ${results.failed} failed`);
-    if (results.fatalError || results.failed || results.checks.length !== 28) process.exitCode = 1;
+    if (results.fatalError || results.failed || results.checks.length !== 30) process.exitCode = 1;
   }
 }
 

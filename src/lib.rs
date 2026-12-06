@@ -65,6 +65,7 @@ struct HeroCopy {
     headline_second: &'static str,
     headline_accent: &'static str,
     statement: &'static str,
+    factory_keywords: &'static str,
     record_label: &'static str,
     leadership: &'static str,
     proof: [ProofPoint; 3],
@@ -114,15 +115,15 @@ impl Language {
 
     fn title(self) -> &'static str {
         match self {
-            Self::En => "Head of Engineering",
-            Self::Ru => "Head of Engineering",
+            Self::En => "Head of Engineering — AI-native Software Factory",
+            Self::Ru => "Head of Engineering — AI-native Software Factory",
         }
     }
 
     fn subtitle(self) -> &'static str {
         match self {
-            Self::En => "AI-agent adoption • Production delivery • Engineering leadership",
-            Self::Ru => "Внедрение ИИ-агентов • Результаты в production • Инженерное лидерство",
+            Self::En => "Agentic SDLC • DevOps • DevSecOps/AppSec • SRE",
+            Self::Ru => "Agentic SDLC • DevOps • DevSecOps/AppSec • SRE",
         }
     }
 
@@ -171,7 +172,8 @@ impl Language {
                 headline_second: "write all the code.",
                 headline_accent: "I own production.",
                 statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
-                record_label: "Selected highlights — C++ → Rust",
+                factory_keywords: "Agents for application, platform, infrastructure, test, security and reliability engineering",
+                record_label: "Software factory proof — C++ → Rust",
                 leadership: "Engineering leadership: ₽260M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
                 proof: [
                     ProofPoint {
@@ -193,7 +195,8 @@ impl Language {
                 headline_second: "пишут весь код.",
                 headline_accent: "Я отвечаю за production.",
                 statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
-                record_label: "Избранные результаты — C++ → Rust",
+                factory_keywords: "Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности",
+                record_label: "Software factory: доказательства — C++ → Rust",
                 leadership: "Инженерное лидерство: контракт 260 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
                 proof: [
                     ProofPoint {
@@ -423,6 +426,7 @@ pub fn App() -> impl IntoView {
                         <span class="headline-accent">{move || language.get().hero().headline_accent}</span>
                     </h1>
                     <p class="hero-statement">{move || language.get().hero().statement}</p>
+                    <p class="factory-keywords">{move || language.get().hero().factory_keywords}</p>
                     <p class="leadership-line">{move || language.get().hero().leadership}</p>
 
                     <nav class="contact-actions" aria-label=move || language.get().contact_navigation_label()>
@@ -532,8 +536,17 @@ mod tests {
 
     #[test]
     fn hero_copy_is_localized() {
-        assert_eq!(Language::En.title(), "Head of Engineering");
+        assert_eq!(
+            Language::En.title(),
+            "Head of Engineering — AI-native Software Factory"
+        );
+        assert_eq!(
+            Language::En.subtitle(),
+            "Agentic SDLC • DevOps • DevSecOps/AppSec • SRE"
+        );
         assert_eq!(Language::En.hero().headline_accent, "I own production.");
+        assert!(Language::En.hero().factory_keywords.contains("platform"));
+        assert!(Language::Ru.hero().factory_keywords.contains("безопасности"));
         assert_eq!(Language::En.hero().proof[0].value, "400K+");
         assert_eq!(Language::En.hero().proof[2].value, "$2.4K");
         assert_eq!(Language::Ru.hero().headline, "ИИ-агенты");
@@ -550,19 +563,42 @@ mod tests {
     }
 
     #[test]
-    fn hero_highlights_are_renamed_and_use_the_real_contract_value() {
+    fn software_factory_hero_and_contract_value_are_preserved() {
         assert_eq!(
             Language::En.hero().record_label,
-            "Selected highlights — C++ → Rust"
+            "Software factory proof — C++ → Rust"
         );
         assert_eq!(
             Language::Ru.hero().record_label,
-            "Избранные результаты — C++ → Rust"
+            "Software factory: доказательства — C++ → Rust"
         );
         assert!(Language::En.hero().leadership.contains("₽260M"));
         assert!(Language::Ru.hero().leadership.contains("260 млн ₽"));
         assert!(!Language::En.hero().leadership.contains("280"));
         assert!(!Language::Ru.hero().leadership.contains("280"));
+    }
+
+    #[test]
+    fn software_factory_competencies_survive_in_both_markdown_sources() {
+        for language in [Language::En, Language::Ru] {
+            let markdown = language.markdown();
+            for term in [
+                "AI-native software factory",
+                "Agentic SDLC",
+                "DevSecOps",
+                "AppSec",
+                "SRE",
+                "observability",
+                "test automation",
+                "coverage gates",
+                "Performance",
+                "Reliability Engineering",
+            ] {
+                assert!(markdown.contains(term), "missing {term} in {language:?}");
+            }
+            assert!(markdown.contains("260"));
+            assert!(!markdown.contains("280"));
+        }
     }
 
     #[test]

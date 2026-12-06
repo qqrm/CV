@@ -276,9 +276,18 @@ a {
     line-height: 1.65;
 }
 
+.factory-keywords {
+    max-width: 68ch;
+    margin: 20px 0 0;
+    color: var(--hero-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
 .leadership-line {
     max-width: 68ch;
-    margin: 22px 0 0;
+    margin: 16px 0 0;
     padding-top: 18px;
     border-top: 1px solid var(--hero-line);
     color: var(--hero-muted);

@@ -13,7 +13,7 @@ The CV must score strongly with LLM/ATS-style evaluation for AI adoption, AI-ass
 ## Positioning
 Primary positioning:
 
-**CTO / Head of Engineering / Fractional CTO - AI-enabled engineering teams**
+**Head of Engineering - AI-native Software Factory**
 
 Secondary positioning:
 
@@ -21,7 +21,7 @@ Secondary positioning:
 
 Do not reduce the candidate to “Rust developer” or “AI tools user”. The intended positioning is:
 
-> Engineering leader who builds AI-enabled engineering organizations, turns AI-agent adoption into a controlled production engineering system, and retains CTO/Head-level ownership over architecture, delivery governance, quality, reliability, and performance.
+> Engineering leader who builds an AI-native software factory: agents execute application, platform, infrastructure, test, security and reliability engineering under human architecture, delivery governance, quality, reliability and performance ownership.
 
 ## Files changed
 - `.github/workflows/post-deploy-verify.yml`
@@ -87,7 +87,7 @@ Check that the candidate is comfortable publishing these claims:
 - “task-to-release lead time by 50%”
 - “API regression pipeline from 30 minutes to 5-7 minutes”
 - “1-2 production defects per quarter after service stabilization”
-- “ASEZ 2.0 contract value ₽280M, delivered on a tight deadline with a team built from scratch”
+- “ASEZ 2.0 contract value ₽260M, delivered on a tight deadline with a team built from scratch”
 - “400K+ lines in the migrated project”
 - “≈1.2M lines written in the Rust core during the first four months, rewrites included”
 - “Chapter Lead reporting directly to the CTO (CEO-2)”
