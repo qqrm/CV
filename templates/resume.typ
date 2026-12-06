@@ -41,11 +41,15 @@
   #show link: set text(fill: palette.link)
   #let default_name = if lang == "ru" { "Алексей Беляков" } else { "Alexey Belyakov" }
   #let name = if name == none { default_name } else { name }
-  #let default_title = "Head of Engineering"
-  #let default_subtitle = if lang == "ru" {
-    "AI-first команды • Техническая стратегия • Эффективная поставка"
+  #let default_title = if lang == "ru" {
+    "Head of Engineering — ИИ-агенты в production"
   } else {
-    "AI-first teams • Technical strategy • Delivery excellence"
+    "Head of Engineering — AI Agents in Production"
+  }
+  #let default_subtitle = if lang == "ru" {
+    "Внедрение ИИ-агентов • Результаты в production • Инженерное лидерство"
+  } else {
+    "AI-agent adoption • Production proof • Engineering leadership"
   }
   #let title = if title == none { default_title } else { title }
   #let subtitle = if subtitle == none { default_subtitle } else { subtitle }
@@ -92,8 +96,18 @@
   ]
   #v(0.5em)
   #align(center)[
-    #box(width: 5cm, height: 5cm, radius: 2.5cm, clip: true, stroke: 0.75pt + palette.muted)[
-      #image("../content/avatar.jpg", width: 5cm, height: 5cm)
+    #box(
+      width: 100%,
+      inset: (x: 12pt, y: 8pt),
+      radius: 4pt,
+      fill: if theme == "dark" { rgb("#26300f") } else { rgb("#edfac2") },
+    )[
+      #set text(size: 10.2pt, weight: "bold", fill: palette.text)
+      #if lang == "ru" [
+        400K+ строк написаны агентами · 4 месяца · $2,4 тыс. прямых затрат на инструменты
+      ] else [
+        400K+ agent-written LOC · 4 months · $2.4K direct tooling spend
+      ]
     ]
   ]
   #v(0.35em)

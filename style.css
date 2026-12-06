@@ -32,13 +32,13 @@
 
 :root {
     color-scheme: light;
-    --bg: #f2f5f9;
+    --bg: #f1f2ed;
     --card: #ffffff;
     --surface: #ffffff;
-    --surface-raised: #e9eef6;
-    --text: #122033;
-    --copy: #35465c;
-    --muted: #607086;
+    --surface-raised: #e5e7df;
+    --text: #111318;
+    --copy: #363b44;
+    --muted: #626974;
     --accent: #315efb;
     --link: #234dcc;
     --accent-text: #ffffff;
@@ -46,43 +46,49 @@
     --verify: #176f5b;
     --verify-soft: #e2f2ed;
     --focus: #a15c00;
-    --surface-border: #ccd5e1;
-    --line-strong: #9eacc0;
-    --hero: #12203a;
-    --hero-raised: #1b2d4c;
-    --hero-text: #f7f9ff;
-    --hero-muted: #bdc9dc;
-    --hero-line: #3b4d6b;
-    --hero-accent: #9db4ff;
-    --shadow: 0 20px 60px rgba(18, 32, 58, 0.14);
+    --surface-border: #cbd0c7;
+    --line-strong: #9ea69b;
+    --hero: #090b10;
+    --hero-raised: #d8ff3f;
+    --hero-text: #f6f7f2;
+    --hero-muted: #b7bbc5;
+    --hero-line: #3a3e48;
+    --hero-accent: #d8ff3f;
+    --proof-text: #0b0d10;
+    --proof-muted: #36400f;
+    --proof-line: #a9c52f;
+    --shadow: none;
     font-family: "Noto Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0d1420;
-    --card: #131e2d;
-    --surface: #131e2d;
-    --surface-raised: #1a293c;
-    --text: #edf2fb;
-    --copy: #c3cfdf;
-    --muted: #9eacc0;
-    --accent: #9db4ff;
-    --link: #b4c6ff;
-    --accent-text: #101b30;
-    --accent-soft: #223659;
+    --bg: #0d0f13;
+    --card: #14171d;
+    --surface: #14171d;
+    --surface-raised: #20242b;
+    --text: #f0f2ec;
+    --copy: #c6cad2;
+    --muted: #a0a6b0;
+    --accent: #b7c5ff;
+    --link: #b7c5ff;
+    --accent-text: #101318;
+    --accent-soft: #26324d;
     --verify: #83d4bd;
     --verify-soft: #193a34;
     --focus: #f0c674;
-    --surface-border: #314158;
-    --line-strong: #52657e;
-    --hero: #162640;
-    --hero-raised: #1d3252;
-    --hero-text: #f7f9ff;
-    --hero-muted: #bdc9dc;
-    --hero-line: #405777;
-    --hero-accent: #b4c6ff;
-    --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    --surface-border: #353a43;
+    --line-strong: #59616c;
+    --hero: #090b10;
+    --hero-raised: #d8ff3f;
+    --hero-text: #f6f7f2;
+    --hero-muted: #b7bbc5;
+    --hero-line: #3a3e48;
+    --hero-accent: #d8ff3f;
+    --proof-text: #0b0d10;
+    --proof-muted: #36400f;
+    --proof-line: #a9c52f;
+    --shadow: none;
 }
 
 *,
@@ -183,10 +189,10 @@ a {
 
 .cv-page .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
     margin-bottom: 64px;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: 4px;
     background: var(--hero);
     box-shadow: var(--shadow);
     color: var(--hero-text);
@@ -200,20 +206,7 @@ a {
 }
 
 .identity-row {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: clamp(42px, 6vw, 72px);
-}
-
-.avatar {
-    width: 76px;
-    aspect-ratio: 1;
-    flex: 0 0 auto;
-    border: 1px solid var(--hero-line);
-    border-radius: 18px;
-    object-fit: cover;
-    background: var(--hero-raised);
+    margin-bottom: clamp(40px, 5vw, 60px);
 }
 
 .identity-copy {
@@ -221,39 +214,68 @@ a {
 }
 
 .candidate-name {
-    margin: 0 0 4px;
-    color: var(--hero-text);
-    font-size: 1.08rem;
+    margin: 0 0 8px;
+    color: var(--hero-muted);
+    font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: 0.02em;
     line-height: 1.3;
 }
 
+.cv-page .role-title {
+    margin: 0 0 8px;
+    color: var(--hero-accent);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
 .hero-subtitle {
-    max-width: 46ch;
+    max-width: 58ch;
     margin: 0;
     color: var(--hero-muted);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     line-height: 1.5;
 }
 
-.cv-page .role-title {
-    max-width: 10ch;
+.cv-page .hero-headline {
     margin: 0;
     color: var(--hero-text);
-    font-size: clamp(3.4rem, 6vw, 5.7rem);
+    font-size: clamp(3.1rem, 5.2vw, 5.2rem);
     font-weight: 700;
     letter-spacing: -0.065em;
     line-height: 0.98;
-    text-wrap: balance;
+}
+
+.hero-headline span {
+    display: block;
+}
+
+.hero-headline .headline-accent {
+    margin-top: 0.22em;
+    color: var(--hero-accent);
+    font-size: 0.76em;
+    letter-spacing: -0.05em;
+    line-height: 1.08;
 }
 
 .hero-statement {
     max-width: 56ch;
     margin: 28px 0 0;
-    color: var(--hero-muted);
+    color: var(--hero-text);
     font-size: clamp(1rem, 1.4vw, 1.13rem);
     line-height: 1.65;
+}
+
+.leadership-line {
+    max-width: 68ch;
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--hero-line);
+    color: var(--hero-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
 }
 
 .contact-actions {
@@ -302,14 +324,14 @@ a {
 }
 
 .button {
-    border: 1px solid var(--hero-text);
-    background: var(--hero-text);
-    color: var(--hero);
+    border: 1px solid var(--hero-accent);
+    background: var(--hero-accent);
+    color: var(--proof-text);
 }
 
 .button:hover {
-    border-color: var(--hero-accent);
-    background: var(--hero-accent);
+    border-color: var(--hero-text);
+    background: var(--hero-text);
 }
 
 .secondary-button {
@@ -328,14 +350,14 @@ a {
     min-width: 0;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(36px, 4vw, 52px);
-    border-left: 1px solid var(--hero-line);
+    padding: clamp(32px, 4vw, 52px);
     background: var(--hero-raised);
+    color: var(--proof-text);
 }
 
 .record-title {
-    margin: 0 0 28px;
-    color: var(--hero-text);
+    margin: 0 0 26px;
+    color: var(--proof-text);
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -346,8 +368,10 @@ a {
 }
 
 .record-item {
+    display: flex;
+    flex-direction: column;
     padding: 24px 0;
-    border-top: 1px solid var(--hero-line);
+    border-top: 1px solid var(--proof-line);
 }
 
 .record-item:first-child {
@@ -356,19 +380,23 @@ a {
 }
 
 .record-item dt {
-    max-width: 28ch;
-    margin-top: 7px;
-    color: var(--hero-muted);
-    font-size: 0.88rem;
+    order: 1;
+    max-width: 34ch;
+    margin-top: 10px;
+    color: var(--proof-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
     line-height: 1.5;
 }
 
 .record-item dd {
+    order: 0;
     margin: 0;
-    color: var(--hero-text);
-    font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+    color: var(--proof-text);
+    font-size: clamp(2.8rem, 4.5vw, 4.6rem);
     font-weight: 700;
-    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.065em;
     line-height: 1;
 }
 
@@ -430,6 +458,9 @@ a {
 
 .cv h2:first-child + p {
     max-width: 78ch;
+    margin-bottom: 28px;
+    padding-left: 22px;
+    border-left: 3px solid var(--accent);
     color: var(--text);
     font-size: clamp(1.06rem, 1.5vw, 1.18rem);
     line-height: 1.72;
@@ -437,9 +468,9 @@ a {
 
 .cv h2:first-child + p + p {
     max-width: 78ch;
-    margin: 28px 0;
-    padding-left: 22px;
-    border-left: 3px solid var(--accent);
+    margin: 0 0 28px;
+    color: var(--copy);
+    font-size: 1rem;
 }
 
 .cv h2:first-child + p + p + p {
@@ -620,7 +651,7 @@ a {
     }
 
     .cv-page .hero {
-        border-radius: 18px;
+        border-radius: 4px;
     }
 
     .hero-identity,
@@ -629,28 +660,27 @@ a {
     }
 
     .identity-row {
-        align-items: flex-start;
-        gap: 14px;
         margin-bottom: 38px;
     }
 
-    .avatar {
-        width: 62px;
-        border-radius: 14px;
-    }
-
     .candidate-name {
-        font-size: 1rem;
+        font-size: 0.84rem;
     }
 
     .hero-subtitle {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
     }
 
     .cv-page .role-title {
-        max-width: 11ch;
-        font-size: clamp(2.8rem, 14vw, 4rem);
-        letter-spacing: -0.06em;
+        font-size: 1.12rem;
+    }
+
+    .cv-page .hero-headline {
+        font-size: clamp(2.7rem, 13vw, 4rem);
+    }
+
+    .hero-headline .headline-accent {
+        font-size: 0.72em;
     }
 
     .hero-statement {
@@ -679,24 +709,16 @@ a {
 
     .record-item,
     .record-item:first-child {
-        display: grid;
-        grid-template-columns: minmax(100px, 0.45fr) minmax(0, 1fr);
-        align-items: center;
-        gap: 18px;
-        padding: 18px 0;
-        border-top: 1px solid var(--hero-line);
+        padding: 22px 0;
+        border-top: 1px solid var(--proof-line);
     }
 
     .record-item dt {
-        grid-column: 2;
-        grid-row: 1;
-        margin-top: 0;
+        margin-top: 8px;
     }
 
     .record-item dd {
-        grid-column: 1;
-        grid-row: 1;
-        font-size: 2rem;
+        font-size: 3rem;
     }
 
     .cv {
@@ -711,7 +733,7 @@ a {
         font-size: 1.45rem;
     }
 
-    .cv h2:first-child + p + p {
+    .cv h2:first-child + p {
         padding-left: 16px;
     }
 

@@ -4,8 +4,6 @@ use wasm_bindgen::prelude::wasm_bindgen;
 
 const CV_MARKDOWN_EN: &str = include_str!("../profiles/cv/en/CV.MD");
 const CV_MARKDOWN_RU: &str = include_str!("../profiles/cv/ru/CV_RU.MD");
-// GitHub Pages serves this app from /CV/, so the avatar URL needs the base prefix.
-const AVATAR_SRC: &str = "/CV/avatar.jpg";
 const MOON_SRC: &str = "/CV/moon.svg";
 const SUN_SRC: &str = "/CV/sun.svg";
 const THEME_STORAGE_KEY: &str = "cv-theme";
@@ -25,8 +23,12 @@ struct ProofPoint {
 
 #[derive(Clone, Copy)]
 struct HeroCopy {
+    headline: &'static str,
+    headline_second: &'static str,
+    headline_accent: &'static str,
     statement: &'static str,
     record_label: &'static str,
+    leadership: &'static str,
     proof: [ProofPoint; 3],
 }
 
@@ -81,8 +83,8 @@ impl Language {
 
     fn subtitle(self) -> &'static str {
         match self {
-            Self::En => "AI-first teams • Technical strategy • Delivery excellence",
-            Self::Ru => "AI-first команды • Техническая стратегия • Эффективная поставка",
+            Self::En => "AI-agent adoption • Production proof • Engineering leadership",
+            Self::Ru => "Внедрение ИИ-агентов • Результаты в production • Инженерное лидерство",
         }
     }
 
@@ -97,13 +99,6 @@ impl Language {
         match self {
             Self::En => "Contact links",
             Self::Ru => "Контактные ссылки",
-        }
-    }
-
-    fn avatar_alt(self) -> &'static str {
-        match self {
-            Self::En => "Alexey Belyakov",
-            Self::Ru => "Алексей Беляков",
         }
     }
 
@@ -134,38 +129,46 @@ impl Language {
     fn hero(self) -> HeroCopy {
         match self {
             Self::En => HeroCopy {
-                statement: "I build and scale engineering organizations that deliver complex products — combining strong technical governance with AI-first ways of working.",
-                record_label: "Leadership record",
+                headline: "AI agents",
+                headline_second: "write all the code.",
+                headline_accent: "I own production.",
+                statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
+                record_label: "Production proof — C++ → Rust",
+                leadership: "Engineering leadership: ₽280M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
                 proof: [
                     ProofPoint {
-                        value: "₽280M",
-                        label: "Enterprise system delivered to production on a tight deadline",
+                        value: "400K+",
+                        label: "Lines in the migrated production project — every line written by agents",
                     },
                     ProofPoint {
-                        value: "45 / 5+",
-                        label: "Engineering organization / cross-functional teams",
+                        value: "4 months",
+                        label: "≈1.2M Rust lines written, rewrites included",
                     },
                     ProofPoint {
-                        value: "2×",
-                        label: "Faster task-to-release lead time",
+                        value: "$2.4K",
+                        label: "Direct tooling spend only: 3 subscriptions × 4 months × $200",
                     },
                 ],
             },
             Self::Ru => HeroCopy {
-                statement: "Строю и масштабирую инженерные организации, которые выпускают сложные продукты, — с сильным техническим управлением и AI-first подходом к разработке.",
-                record_label: "Результаты руководства",
+                headline: "ИИ-агенты",
+                headline_second: "пишут весь код.",
+                headline_accent: "Я отвечаю за production.",
+                statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
+                record_label: "Production-доказательства — C++ → Rust",
+                leadership: "Инженерное лидерство: контракт 280 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
                 proof: [
                     ProofPoint {
-                        value: "280 млн ₽",
-                        label: "Корпоративная система выпущена в промышленную эксплуатацию в сжатые сроки",
+                        value: "400K+",
+                        label: "Строк в промышленном проекте после миграции — весь код написали агенты",
                     },
                     ProofPoint {
-                        value: "45 / 5+",
-                        label: "Специалистов / кросс-функциональных команд",
+                        value: "4 месяца",
+                        label: "≈1,2 млн строк Rust с учётом переписываний",
                     },
                     ProofPoint {
-                        value: "2×",
-                        label: "Быстрее путь от задачи до релиза",
+                        value: "$2,4 тыс.",
+                        label: "Только прямые затраты на инструменты: 3 подписки × 4 месяца × $200",
                     },
                 ],
             },
@@ -354,18 +357,23 @@ pub fn App() -> impl IntoView {
         </div>
 
         <main class="page cv-page">
-            <header class="hero" aria-labelledby="role-title">
+            <header class="hero" aria-labelledby="hero-headline">
                 <section class="hero-identity">
                     <div class="identity-row">
-                        <img class="avatar" src=AVATAR_SRC alt=move || language.get().avatar_alt() />
                         <div class="identity-copy">
                             <p class="candidate-name" id="candidate-name">{move || language.get().name()}</p>
+                            <p class="role-title">{move || language.get().title()}</p>
                             <p class="hero-subtitle">{move || language.get().subtitle()}</p>
                         </div>
                     </div>
 
-                    <h1 class="role-title" id="role-title">{move || language.get().title()}</h1>
+                    <h1 class="hero-headline" id="hero-headline">
+                        <span>{move || language.get().hero().headline}</span>
+                        <span>{move || language.get().hero().headline_second}</span>
+                        <span class="headline-accent">{move || language.get().hero().headline_accent}</span>
+                    </h1>
                     <p class="hero-statement">{move || language.get().hero().statement}</p>
+                    <p class="leadership-line">{move || language.get().hero().leadership}</p>
 
                     <nav class="contact-actions" aria-label=move || language.get().contact_navigation_label()>
                         <a class="contact-link" href=ContactUrls::GITHUB target="_blank" rel="noopener">{move || contact_labels().github}</a>
@@ -429,8 +437,8 @@ pub fn start() {
 #[cfg(test)]
 mod tests {
     use super::{
-        AVATAR_SRC, Language, MOON_SRC, SUN_SRC, Theme, body_without_frontmatter,
-        pdf_href, route_from_pathname,
+        Language, MOON_SRC, SUN_SRC, Theme, body_without_frontmatter, pdf_href,
+        route_from_pathname,
     };
 
     #[test]
@@ -455,11 +463,6 @@ mod tests {
     }
 
     #[test]
-    fn avatar_src_is_absolute_for_nested_routes() {
-        assert_eq!(AVATAR_SRC, "/CV/avatar.jpg");
-    }
-
-    #[test]
     fn theme_icon_srcs_are_absolute_for_nested_routes() {
         assert_eq!(MOON_SRC, "/CV/moon.svg");
         assert_eq!(SUN_SRC, "/CV/sun.svg");
@@ -478,9 +481,12 @@ mod tests {
     #[test]
     fn hero_copy_is_localized() {
         assert_eq!(Language::En.title(), "Head of Engineering");
-        assert_eq!(Language::En.hero().proof[0].value, "₽280M");
-        assert_eq!(Language::Ru.hero().record_label, "Результаты руководства");
-        assert_eq!(Language::Ru.hero().proof[0].value, "280 млн ₽");
+        assert_eq!(Language::En.hero().headline_accent, "I own production.");
+        assert_eq!(Language::En.hero().proof[0].value, "400K+");
+        assert_eq!(Language::En.hero().proof[2].value, "$2.4K");
+        assert_eq!(Language::Ru.hero().headline, "ИИ-агенты");
+        assert_eq!(Language::Ru.hero().proof[1].value, "4 месяца");
+        assert_eq!(Language::Ru.hero().proof[2].value, "$2,4 тыс.");
     }
 
     #[test]

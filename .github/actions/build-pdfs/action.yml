@@ -101,21 +101,19 @@ runs:
           exit 1
         fi
 
-    - name: Validate avatar on the first page of every PDF
+    - name: Validate production proof on the first page of every PDF
       shell: bash
       run: |
         set -euo pipefail
         shopt -s nullglob
 
-        if ! command -v pdfimages >/dev/null 2>&1; then
+        if ! command -v pdftotext >/dev/null 2>&1; then
           sudo apt-get update
           sudo apt-get install -y poppler-utils
         fi
 
         for pdf in typst/en/*.pdf typst/ru/*.pdf; do
-          echo "Checking first-page avatar in $pdf"
-          pdfimages -f 1 -l 1 -list "$pdf" | awk '
-            $1 == 1 && $3 == "image" && $4 >= 100 && $5 >= 100 { found = 1 }
-            END { exit !found }
-          ' || { echo "Missing first-page portrait image in $pdf" >&2; exit 1; }
+          echo "Checking first-page production proof in $pdf"
+          pdftotext -f 1 -l 1 "$pdf" - | grep -q '400K+' \
+            || { echo "Missing first-page AI-agent production proof in $pdf" >&2; exit 1; }
         done

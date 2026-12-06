@@ -1,14 +1,14 @@
 # Alexey Belyakov
 
-**Head of Engineering**
-AI-first teams • Technical strategy • Delivery excellence
+**Head of Engineering — AI Agents in Production**
+AI-agent adoption • Production proof • Engineering leadership
 
 Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/qqrm • GitHub: github.com/qqrm • Moscow · open to relocation
 
 ## Summary
-Head of Engineering and engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽280M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
+Head of Engineering who turns AI-agent adoption into a governed production capability — with measurable proof, not slideware. Generating code is cheap; only uncompromising engineering creates value. My operating model combines task decomposition, explicit contracts, orchestration, independent verification, security and evidence-based acceptance. As Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I trained engineers to work with agents and governed delivery where LLM agents write all of the code. Production proof: a full C++→Rust migration of a software-defined storage product, 400K+ LOC in the migrated project, ≈1.2M Rust lines written in the first four months including rewrites, and $2.4K in direct tooling spend (3 subscriptions × 4 months × $200). My focus is leading AI-first engineering teams and scaling these practices across engineering organizations, while retaining deep hands-on technical judgment in systems engineering.
 
-I implement AI in software development so it delivers better, faster and cheaper — and scale that across engineering organizations. My operating model turns coding agents into a governed production capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost control and evidence-based acceptance. This is proven in production, not in slideware: as Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I built the chapter's agentic delivery model, trained engineers to work with agents, and governed delivery where LLM agents write all of the code — including a full C++→Rust migration of a production software-defined storage product (400K+ LOC, $2.4K total tooling spend). My focus is leading AI-first engineering teams and scaling these practices across engineering organizations — I know from the inside how such teams should operate — while retaining deep hands-on technical judgment in systems engineering.
+Engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽280M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
 
 Target roles: Head of Engineering, Director of Engineering, Engineering Manager of AI-first teams, AI Engineering Transformation Lead, CTO in a product company.
 
@@ -46,7 +46,7 @@ Key results:
 - **Chapter enablement** — train engineers to work with coding agents, present agentic delivery practices, and introduce systems-development improvements and supporting tools where they fit company workflows.
 - **Direct agent-tooling spend** — $2.4K for the entire migration: three $200/month subscriptions for four months.
 
-What agentic delivery costs — against published industry cases:
+Direct agent tooling spend — against published industry cases:
 
 | Migration | Scale and timeline | Direct agent and tooling spend |
 | --- | --- | --- |
