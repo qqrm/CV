@@ -1,12 +1,12 @@
 # Alexey Belyakov
 
-**Chapter Lead / Engineering Manager**
-AI Transformation • Agentic Software Development • Systems Engineering
+**Head of Engineering**
+AI-first teams • Technical strategy • Delivery excellence
 
 Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/qqrm • GitHub: github.com/qqrm • Moscow · open to relocation
 
 ## Summary
-Engineering leader specializing in AI transformation of software engineering organizations. 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽280M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
+Head of Engineering and engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽280M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
 
 I implement AI in software development so it delivers better, faster and cheaper — and scale that across engineering organizations. My operating model turns coding agents into a governed production capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost control and evidence-based acceptance. This is proven in production, not in slideware: as Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I built the chapter's agentic delivery model, trained engineers to work with agents, and governed delivery where LLM agents write all of the code — including a full C++→Rust migration of a production software-defined storage product (400K+ LOC, $2.4K total tooling spend). My focus is leading AI-first engineering teams and scaling these practices across engineering organizations — I know from the inside how such teams should operate — while retaining deep hands-on technical judgment in systems engineering.
 

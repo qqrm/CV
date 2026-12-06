@@ -35,7 +35,7 @@ Do not reduce the candidate to “Rust developer” or “AI tools user”. The 
 - `templates/resume.typ`
 
 ## Rendering changes
-The current role title and subtitle are kept in the top-level hero/header area. The title states the factual Chapter Lead / Engineering Manager role, while the body keeps the CTO/Head/Fractional CTO target positioning:
+The current role title and subtitle are kept in the top-level hero/header area. The title states the target Head of Engineering positioning, supported by prior Head of Development experience; the current Chapter Lead role remains explicit in the experience section:
 
 - Typst/PDF: `templates/resume.typ` renders a cleaner PDF header with the title/subtitle, service-labeled contact links, compact margins, and an Inter-first font stack with Noto Sans fallback for Cyrillic rendering.
 - Web: `src/lib.rs` renders the same title/subtitle under the name in the hero header.

@@ -17,15 +17,17 @@ struct ContactLabels {
     linkedin: &'static str,
 }
 
-struct PipelineCopy {
+#[derive(Clone, Copy)]
+struct ProofPoint {
+    value: &'static str,
     label: &'static str,
-    legacy: &'static str,
-    legacy_detail: &'static str,
-    agents: &'static str,
-    agents_detail: &'static str,
-    production: &'static str,
-    production_detail: &'static str,
-    gates: [&'static str; 4],
+}
+
+#[derive(Clone, Copy)]
+struct HeroCopy {
+    statement: &'static str,
+    record_label: &'static str,
+    proof: [ProofPoint; 3],
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -72,15 +74,15 @@ impl Language {
 
     fn title(self) -> &'static str {
         match self {
-            Self::En => "Chapter Lead / Engineering Manager",
-            Self::Ru => "Chapter Lead / Engineering Manager",
+            Self::En => "Head of Engineering",
+            Self::Ru => "Head of Engineering",
         }
     }
 
     fn subtitle(self) -> &'static str {
         match self {
-            Self::En => "AI Transformation • Agentic Software Development • Systems Engineering",
-            Self::Ru => "AI Transformation • агентная разработка ПО • системная инженерия",
+            Self::En => "AI-first teams • Technical strategy • Delivery excellence",
+            Self::Ru => "AI-first команды • Техническая стратегия • Эффективная поставка",
         }
     }
 
@@ -129,27 +131,43 @@ impl Language {
         }
     }
 
-    fn pipeline(self) -> PipelineCopy {
+    fn hero(self) -> HeroCopy {
         match self {
-            Self::En => PipelineCopy {
-                label: "AI in development: better, faster, cheaper — at scale",
-                legacy: "Operating model",
-                legacy_detail: "Decomposition, contracts, governance",
-                agents: "Agent pipeline",
-                agents_detail: "Orchestration, isolated tasks, independent review",
-                production: "Proven in production",
-                production_detail: "400K+ LOC delivered by agents for $2.4K",
-                gates: ["quality", "speed", "cost", "evidence"],
+            Self::En => HeroCopy {
+                statement: "I build and scale engineering organizations that deliver complex products — combining strong technical governance with AI-first ways of working.",
+                record_label: "Leadership record",
+                proof: [
+                    ProofPoint {
+                        value: "₽280M",
+                        label: "Enterprise system delivered to production on a tight deadline",
+                    },
+                    ProofPoint {
+                        value: "45 / 5+",
+                        label: "Engineering organization / cross-functional teams",
+                    },
+                    ProofPoint {
+                        value: "2×",
+                        label: "Faster task-to-release lead time",
+                    },
+                ],
             },
-            Self::Ru => PipelineCopy {
-                label: "ИИ в разработке: качественно, быстро, дёшево — и в масштабе",
-                legacy: "Операционная модель",
-                legacy_detail: "Декомпозиция, контракты, управление",
-                agents: "Агентный конвейер",
-                agents_detail: "Оркестрация, изолированные задачи, независимое ревью",
-                production: "Доказано в производстве",
-                production_detail: "400K+ строк агентным кодом за $2,4 тыс.",
-                gates: ["качество", "скорость", "стоимость", "доказательства"],
+            Self::Ru => HeroCopy {
+                statement: "Строю и масштабирую инженерные организации, которые выпускают сложные продукты, — с сильным техническим управлением и AI-first подходом к разработке.",
+                record_label: "Результаты руководства",
+                proof: [
+                    ProofPoint {
+                        value: "280 млн ₽",
+                        label: "Корпоративная система выпущена в промышленную эксплуатацию в сжатые сроки",
+                    },
+                    ProofPoint {
+                        value: "45 / 5+",
+                        label: "Специалистов / кросс-функциональных команд",
+                    },
+                    ProofPoint {
+                        value: "2×",
+                        label: "Быстрее путь от задачи до релиза",
+                    },
+                ],
             },
         }
     }
@@ -336,16 +354,18 @@ pub fn App() -> impl IntoView {
         </div>
 
         <main class="page cv-page">
-            <header class="hero">
-                <section class="hero-identity" aria-labelledby="candidate-name">
+            <header class="hero" aria-labelledby="role-title">
+                <section class="hero-identity">
                     <div class="identity-row">
                         <img class="avatar" src=AVATAR_SRC alt=move || language.get().avatar_alt() />
                         <div class="identity-copy">
-                            <h1 id="candidate-name">{move || language.get().name()}</h1>
-                            <p class="role-title">{move || language.get().title()}</p>
+                            <p class="candidate-name" id="candidate-name">{move || language.get().name()}</p>
                             <p class="hero-subtitle">{move || language.get().subtitle()}</p>
                         </div>
                     </div>
+
+                    <h1 class="role-title" id="role-title">{move || language.get().title()}</h1>
+                    <p class="hero-statement">{move || language.get().hero().statement}</p>
 
                     <nav class="contact-actions" aria-label=move || language.get().contact_navigation_label()>
                         <a class="contact-link" href=ContactUrls::GITHUB target="_blank" rel="noopener">{move || contact_labels().github}</a>
@@ -373,28 +393,22 @@ pub fn App() -> impl IntoView {
                     </div>
                 </section>
 
-                <section class="pipeline-panel" aria-label=move || language.get().pipeline().label>
-                    <p class="pipeline-label">{move || language.get().pipeline().label}</p>
-                    <ol class="pipeline-flow">
-                        <li>
-                            <span class="pipeline-node">{move || language.get().pipeline().legacy}</span>
-                            <span class="pipeline-detail">{move || language.get().pipeline().legacy_detail}</span>
-                        </li>
-                        <li>
-                            <span class="pipeline-node">{move || language.get().pipeline().agents}</span>
-                            <span class="pipeline-detail">{move || language.get().pipeline().agents_detail}</span>
-                        </li>
-                        <li>
-                            <span class="pipeline-node">{move || language.get().pipeline().production}</span>
-                            <span class="pipeline-detail">{move || language.get().pipeline().production_detail}</span>
-                        </li>
-                    </ol>
-                    <div class="pipeline-gates">
-                        <span>{move || language.get().pipeline().gates[0]}</span>
-                        <span>{move || language.get().pipeline().gates[1]}</span>
-                        <span>{move || language.get().pipeline().gates[2]}</span>
-                        <span>{move || language.get().pipeline().gates[3]}</span>
-                    </div>
+                <section class="track-record" aria-label=move || language.get().hero().record_label>
+                    <p class="record-title">{move || language.get().hero().record_label}</p>
+                    <dl class="record-list">
+                        <div class="record-item">
+                            <dt>{move || language.get().hero().proof[0].label}</dt>
+                            <dd>{move || language.get().hero().proof[0].value}</dd>
+                        </div>
+                        <div class="record-item">
+                            <dt>{move || language.get().hero().proof[1].label}</dt>
+                            <dd>{move || language.get().hero().proof[1].value}</dd>
+                        </div>
+                        <div class="record-item">
+                            <dt>{move || language.get().hero().proof[2].label}</dt>
+                            <dd>{move || language.get().hero().proof[2].value}</dd>
+                        </div>
+                    </dl>
                 </section>
             </header>
 
@@ -462,11 +476,11 @@ mod tests {
     }
 
     #[test]
-    fn pipeline_copy_is_localized() {
-        assert_eq!(Language::En.pipeline().production, "Proven in production");
-        assert_eq!(Language::En.pipeline().gates[3], "evidence");
-        assert_eq!(Language::Ru.pipeline().production, "Доказано в производстве");
-        assert_eq!(Language::Ru.pipeline().gates[3], "доказательства");
+    fn hero_copy_is_localized() {
+        assert_eq!(Language::En.title(), "Head of Engineering");
+        assert_eq!(Language::En.hero().proof[0].value, "₽280M");
+        assert_eq!(Language::Ru.hero().record_label, "Результаты руководства");
+        assert_eq!(Language::Ru.hero().proof[0].value, "280 млн ₽");
     }
 
     #[test]

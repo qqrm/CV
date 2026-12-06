@@ -41,15 +41,11 @@
   #show link: set text(fill: palette.link)
   #let default_name = if lang == "ru" { "Алексей Беляков" } else { "Alexey Belyakov" }
   #let name = if name == none { default_name } else { name }
-  #let default_title = if lang == "ru" {
-    "Chapter Lead / Engineering Manager"
-  } else {
-    "Chapter Lead / Engineering Manager"
-  }
+  #let default_title = "Head of Engineering"
   #let default_subtitle = if lang == "ru" {
-    "AI Transformation • агентная разработка ПО • системная инженерия"
+    "AI-first команды • Техническая стратегия • Эффективная поставка"
   } else {
-    "AI Transformation • Agentic Software Development • Systems Engineering"
+    "AI-first teams • Technical strategy • Delivery excellence"
   }
   #let title = if title == none { default_title } else { title }
   #let subtitle = if subtitle == none { default_subtitle } else { subtitle }
