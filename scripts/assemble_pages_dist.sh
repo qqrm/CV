@@ -4,7 +4,6 @@ set -euo pipefail
 required_dist_assets=(
   dist/index.html
   dist/favicon.svg
-  dist/avatar.jpg
   dist/sun.svg
   dist/moon.svg
   dist/robots.txt

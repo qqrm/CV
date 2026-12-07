@@ -101,21 +101,269 @@ runs:
           exit 1
         fi
 
-    - name: Validate avatar on the first page of every PDF
+    - name: Validate first-page design, portrait and theme
       shell: bash
       run: |
         set -euo pipefail
         shopt -s nullglob
 
-        if ! command -v pdfimages >/dev/null 2>&1; then
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
-        fi
+        for tool in pdftotext pdfimages pdftoppm; do
+          if ! command -v "$tool" >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+            break
+          fi
+        done
 
-        for pdf in typst/en/*.pdf typst/ru/*.pdf; do
-          echo "Checking first-page avatar in $pdf"
+        validation_tmp=$(mktemp -d)
+        selftest_src="typst/en/.missing_portrait_selftest.typ"
+        trap 'rm -rf "$validation_tmp"; rm -f "$selftest_src"' EXIT
+
+        validate_pdf() {
+          local pdf="$1"
+          local lang="$2"
+          local expected_theme="$3"
+          local headline="AI agents"
+          local text
+          local render_base
+
+          if [[ "$lang" == ru ]]; then
+            headline="ИИ-агенты"
+          fi
+
+          text=$(pdftotext -f 1 -l 1 "$pdf" -) || return 1
+          grep -Fq '400K+' <<<"$text" \
+            || { echo "Missing first-page AI-agent production proof in $pdf" >&2; return 1; }
+          grep -Fq "$headline" <<<"$text" \
+            || { echo "Missing localized AI-agent headline in $pdf" >&2; return 1; }
+
           pdfimages -f 1 -l 1 -list "$pdf" | awk '
             $1 == 1 && $3 == "image" && $4 >= 100 && $5 >= 100 { found = 1 }
             END { exit !found }
-          ' || { echo "Missing first-page portrait image in $pdf" >&2; exit 1; }
+          ' || { echo "Missing required first-page photograph in $pdf" >&2; return 1; }
+
+          render_base="$validation_tmp/$(basename "${pdf%.pdf}")-$expected_theme"
+          pdftoppm -f 1 -l 1 -singlefile -scale-to 80 "$pdf" "$render_base" || return 1
+          python3 - "$render_base.ppm" "$expected_theme" "$pdf" <<'PY'
+        import sys
+
+        path, expected, pdf = sys.argv[1:]
+        data = open(path, "rb").read()
+        tokens = []
+        offset = 0
+        while len(tokens) < 4:
+            while offset < len(data) and data[offset] in b" \t\r\n":
+                offset += 1
+            if offset < len(data) and data[offset] == ord("#"):
+                offset = data.index(b"\n", offset) + 1
+                continue
+            start = offset
+            while offset < len(data) and data[offset] not in b" \t\r\n":
+                offset += 1
+            tokens.append(data[start:offset])
+        if data[offset:offset + 2] == b"\r\n":
+            offset += 2
+        elif offset < len(data) and data[offset] in b" \t\r\n":
+            offset += 1
+        if tokens[0] != b"P6":
+            raise SystemExit(f"Unexpected rendered image format for {pdf}")
+        width, height = int(tokens[1]), int(tokens[2])
+        pixels = data[offset:]
+        if len(pixels) != width * height * 3:
+            raise SystemExit(f"Unexpected rendered image size for {pdf}")
+        bottom = pixels[-width * 3:]
+        luminance = sum(
+            0.2126 * bottom[i] + 0.7152 * bottom[i + 1] + 0.0722 * bottom[i + 2]
+            for i in range(0, len(bottom), 3)
+        ) / width
+        valid = luminance > 200 if expected == "light" else luminance < 60
+        if not valid:
+            raise SystemExit(
+                f"Theme background mismatch in {pdf}: expected {expected}, bottom-row luminance {luminance:.1f}"
+            )
+        lime_found = any(
+            pixels[i] > 180 and pixels[i + 1] > 210 and pixels[i + 2] < 120
+            for i in range(0, len(pixels), 3)
+        )
+        if not lime_found:
+            raise SystemExit(f"Missing shared lime production-proof panel in {pdf}")
+        PY
+        }
+
+        for lang in en ru; do
+          for theme in light dark; do
+            pdf="typst/$lang/Belyakov_${lang}_${theme}.pdf"
+            echo "Checking localized design, required photograph and $theme theme in $pdf"
+            validate_pdf "$pdf" "$lang" "$theme"
+          done
         done
+
+        cat >"$selftest_src" <<'TYPST'
+        #set page(fill: rgb("#f1f2ed"))
+        #set text(font: "Noto Sans", size: 20pt)
+        AI agents
+
+        400K+
+        TYPST
+        "$RUNNER_TEMP/typst-bin/typst" compile \
+          --root . --font-path content/fonts \
+          "$selftest_src" "$validation_tmp/missing-portrait.pdf"
+
+        if output=$(validate_pdf "$validation_tmp/missing-portrait.pdf" en light 2>&1); then
+          echo "Validator accepted a PDF without the required photograph" >&2
+          exit 1
+        fi
+        if [[ "$output" != *"Missing required first-page photograph"* ]]; then
+          echo "Missing-portrait self-test failed for an unexpected reason: $output" >&2
+          exit 1
+        fi
+        echo "PASS missing-portrait self-test: validator rejected the PDF"
+
+        if output=$(validate_pdf typst/en/Belyakov_en_light.pdf en dark 2>&1); then
+          echo "Validator accepted a light PDF with a dark-theme expectation" >&2
+          exit 1
+        fi
+        if [[ "$output" != *"Theme background mismatch"* ]]; then
+          echo "Theme self-test failed for an unexpected reason: $output" >&2
+          exit 1
+        fi
+        echo "PASS theme self-test: validator rejected the mismatched theme"
+
+    - name: Validate software factory positioning and competencies
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        normalize_text() {
+          python3 -c 'import re, sys; print(re.sub(r"\s+", " ", sys.stdin.read()))'
+        }
+
+        for lang in en ru; do
+          if [[ "$lang" == en ]]; then
+            factory='Agents for application, platform, infrastructure, test, security and reliability engineering'
+            contract='₽260M'
+            delivery='End-to-end delivery of an enterprise procurement system — team, engineering and production'
+            required=(
+              'AI-native software factory'
+              'DevOps and Platform Engineering'
+              'SRE, monitoring and observability'
+              'Quality Engineering and test automation'
+              'Performance and Reliability Engineering'
+              'Software factory scope'
+            )
+          else
+            factory='Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности'
+            contract='260 млн ₽'
+            delivery='End-to-end delivery закупочной системы — команда, инженерия и запуск в production'
+            required=(
+              'AI-native software factory'
+              'DevOps и Platform Engineering'
+              'SRE, мониторинг и observability'
+              'Quality Engineering и test automation'
+              'Performance и Reliability Engineering'
+              'Масштаб software factory'
+            )
+          fi
+
+          for theme in light dark; do
+            pdf="typst/$lang/Belyakov_${lang}_${theme}.pdf"
+            first_page=$(pdftotext -f 1 -l 1 "$pdf" - | normalize_text)
+            for phrase in 'AI-native Software Factory' "$factory" "$contract" "$delivery"; do
+              grep -Fq "$phrase" <<<"$first_page" \
+                || { echo "Missing software-factory hero phrase '$phrase' in $pdf" >&2; exit 1; }
+            done
+
+            whole_document=$(pdftotext "$pdf" - | normalize_text)
+            for phrase in "${required[@]}"; do
+              grep -Fq "$phrase" <<<"$whole_document" \
+                || { echo "Missing software-factory competency '$phrase' in $pdf" >&2; exit 1; }
+            done
+            if grep -Fq '280' <<<"$whole_document"; then
+              echo "Stale contract value found in $pdf" >&2
+              exit 1
+            fi
+            normalized=${whole_document,,}
+            for forbidden in '$2.4k' '$2,4' 'subscription' 'подписк' '$200' 'direct agent tooling' 'прямые затраты на агент'; do
+              if grep -Fq "$forbidden" <<<"$normalized"; then
+                echo "Obsolete tooling-spend content '$forbidden' found in $pdf" >&2
+                exit 1
+              fi
+            done
+          done
+        done
+
+    - name: Validate frontend typography and layout in PDFs
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        for lang in en ru; do
+          for theme in light dark; do
+            pdf="typst/$lang/Belyakov_${lang}_${theme}.pdf"
+            echo "Checking frontend body typography and layout in $pdf"
+            python3 scripts/check_pdf_design.py "$pdf" "$lang" "$theme"
+          done
+        done
+
+        validation_tmp=$(mktemp -d)
+        selftest_src="typst/en/.unstyled_body_selftest.typ"
+        trap 'rm -rf "$validation_tmp"; rm -f "$selftest_src"' EXIT
+        cat >"$selftest_src" <<'TYPST'
+        #set text(font: "Noto Sans", size: 9.3pt)
+        Summary
+
+        Head of Engineering building an AI-native software factory: sample lead paragraph.
+
+        Engineering manager with 15+ years in software development.
+
+        Target roles: Head of Engineering.
+
+        Core competencies
+
+        Chapter Lead — Rust & Agentic Engineering
+
+        #h(20pt)Honest division of labor: sample
+        TYPST
+        "$RUNNER_TEMP/typst-bin/typst" compile \
+          --root . --font-path content/fonts \
+          "$selftest_src" "$validation_tmp/unstyled-body.pdf"
+
+        if output=$(python3 scripts/check_pdf_design.py "$validation_tmp/unstyled-body.pdf" en light 2>&1); then
+          echo "Validator accepted a PDF without frontend body typography" >&2
+          exit 1
+        fi
+        if [[ "$output" != *"summary heading does not match frontend scale"* ]]; then
+          echo "Unstyled-body self-test failed for an unexpected reason: $output" >&2
+          exit 1
+        fi
+        echo "PASS unstyled-body self-test: validator rejected default typography"
+
+        cat >"$selftest_src" <<'TYPST'
+        #set text(font: "Noto Sans", size: 9.3pt)
+        #text(size: 15pt, weight: "bold")[Summary]
+
+        #text(size: 10.3pt)[Head of Engineering building an AI-native software factory: sample lead paragraph.]
+
+        Engineering manager with 15+ years in software development.
+
+        #text(weight: "bold")[Target roles: Head of Engineering.]
+
+        #text(size: 15pt, weight: "bold")[Core competencies]
+
+        Chapter Lead — Rust & Agentic Engineering
+
+        #h(20pt)Honest division of labor: sample
+        TYPST
+        "$RUNNER_TEMP/typst-bin/typst" compile \
+          --root . --font-path content/fonts \
+          "$selftest_src" "$validation_tmp/unstyled-experience.pdf"
+
+        if output=$(python3 scripts/check_pdf_design.py "$validation_tmp/unstyled-experience.pdf" en light 2>&1); then
+          echo "Validator accepted unstyled Experience typography" >&2
+          exit 1
+        fi
+        if [[ "$output" != *"Experience heading does not match frontend scale"* ]]; then
+          echo "Unstyled-Experience self-test failed for an unexpected reason: $output" >&2
+          exit 1
+        fi
+        echo "PASS unstyled-Experience self-test: validator rejected default body headings"

@@ -46,8 +46,10 @@ def public_responses():
     values[f"{verify.BASE}robots.txt"] = response(
         f"{verify.BASE}robots.txt", "User-agent: *\nDisallow: /\n")
     values[f"{verify.BASE}sitemap.txt"] = response(f"{verify.BASE}sitemap.txt", status=404)
-    pdf = f"{verify.BASE}Belyakov_en_light.pdf"
-    values[pdf] = response(pdf, b"%PDF-1.7", content_type="application/pdf")
+    for asset in verify.ASSETS:
+        if asset.endswith(".pdf"):
+            pdf = f"{verify.BASE}{asset}"
+            values[pdf] = response(pdf, b"%PDF-1.7", content_type="application/pdf")
     return values
 
 

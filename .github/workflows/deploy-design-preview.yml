@@ -1,0 +1,220 @@
+name: deploy-design-preview
+
+# Deploy the CV redesign preview from its working branch while keeping the
+# production path intact. GitHub Pages mounts this repository's deployment
+# artifact at /CV/, so one artifact carries both trees:
+#   /CV/     — production build from main
+#   /CV/new/ — preview build from codex/frontend-design-modernization
+#
+# The trigger branch is hardcoded; once the preview branch merges, the
+# workflow becomes inert on main and release-site resumes full control of
+# /CV/ (its artifact has no preview tree, so /CV/new/ sunsets with the
+# merge).
+#
+# The composite build-pdfs action cannot be used for the sub-checkouts: its
+# steps always run in the workspace root regardless of step
+# working-directory, so the Typst build is inlined per tree instead.
+
+on:
+  push:
+    branches:
+      - codex/frontend-design-modernization
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_PROGRESS_WHEN: never
+
+concurrency:
+  group: deploy-design-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    name: Build production and preview, deploy Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: github.ref_name == 'codex/frontend-design-modernization'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout production sources (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+          path: prod
+
+      - name: Checkout preview sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: preview
+
+      - name: Setup Rust toolchain and cache
+        uses: ./prod/.github/actions/setup-rust
+
+      # rustup resolves the toolchain from rust-toolchain.toml relative to the
+      # working directory, so this must run inside each checkout — from the
+      # workspace root it would target the runner default instead of the
+      # pinned 1.99.0.
+      - name: Install Rust wasm target (production tree)
+        working-directory: prod
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup target add wasm32-unknown-unknown
+
+      - name: Install Rust wasm target (preview tree)
+        working-directory: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup target add wasm32-unknown-unknown
+
+      - name: Install Trunk
+        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39
+        with:
+          tool: trunk@0.21.14
+          fallback: none
+
+      - name: Install Typst
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+
+          typst_version="0.15.0"
+          typst_url="https://github.com/typst/typst/releases/download/v${typst_version}/typst-x86_64-unknown-linux-musl.tar.xz"
+
+          curl --fail --silent --show-error --location \
+            --retry 5 --retry-delay 2 --retry-all-errors \
+            --output "$tmp_dir/typst.tar.xz" \
+            "$typst_url"
+
+          echo "59b207df01be2dab9f13e80f73d04d7ff8273ffd46b3dd1b9eef5c60f3eeabea  $tmp_dir/typst.tar.xz" | sha256sum --check --strict
+
+          tar -xJf "$tmp_dir/typst.tar.xz" -C "$tmp_dir"
+          install_dir="$RUNNER_TEMP/typst-bin"
+          mkdir -p "$install_dir"
+          mv "$(find "$tmp_dir" -type f -name typst | head -n 1)" "$install_dir/typst"
+          chmod +x "$install_dir/typst"
+          "$install_dir/typst" --version
+          echo "$install_dir" >> "$GITHUB_PATH"
+
+      - name: Build production PDFs from main
+        working-directory: prod
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          rm -f typst/en/*.pdf typst/ru/*.pdf
+          for src in typst/en/*.typ typst/ru/*.typ; do
+            stem="${src%.typ}"
+            if [[ "$stem" == *_dark ]]; then
+              dest="${stem}.pdf"
+            else
+              dest="${stem}_light.pdf"
+            fi
+            echo "Compiling $src -> $dest"
+            typst compile --root . --font-path content/fonts "$src" "$dest"
+          done
+          for pdf in \
+            typst/en/Belyakov_en_light.pdf \
+            typst/en/Belyakov_en_dark.pdf \
+            typst/ru/Belyakov_ru_light.pdf \
+            typst/ru/Belyakov_ru_dark.pdf
+          do
+            test -s "$pdf"
+            head -c 4 "$pdf" | grep -q '%PDF'
+          done
+
+      - name: Build production site from main
+        working-directory: prod
+        shell: bash
+        run: |
+          set -euo pipefail
+          trunk build --release --config Trunk.toml
+          scripts/assemble_pages_dist.sh
+          mkdir -p "$GITHUB_WORKSPACE/pages-root"
+          cp -a dist/. "$GITHUB_WORKSPACE/pages-root/"
+
+      - name: Point preview sources at the /CV/new/ subpath
+        working-directory: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            sed -i 's#/CV/#/CV/new/#g' "$file"
+          done < <(grep -rlIZ --exclude-dir=.git --exclude-dir=target '/CV/' .)
+          grep -q 'public_url = "/CV/new/"' Trunk.toml
+
+      - name: Build preview PDFs
+        working-directory: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          rm -f typst/en/*.pdf typst/ru/*.pdf
+          for src in typst/en/*.typ typst/ru/*.typ; do
+            stem="${src%.typ}"
+            if [[ "$stem" == *_dark ]]; then
+              dest="${stem}.pdf"
+            else
+              dest="${stem}_light.pdf"
+            fi
+            echo "Compiling $src -> $dest"
+            typst compile --root . --font-path content/fonts "$src" "$dest"
+          done
+          for pdf in \
+            typst/en/Belyakov_en_light.pdf \
+            typst/en/Belyakov_en_dark.pdf \
+            typst/ru/Belyakov_ru_light.pdf \
+            typst/ru/Belyakov_ru_dark.pdf
+          do
+            test -s "$pdf"
+            head -c 4 "$pdf" | grep -q '%PDF'
+          done
+
+      - name: Build preview site
+        working-directory: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          trunk build --release --config Trunk.toml
+          scripts/assemble_pages_dist.sh
+          mkdir -p "$GITHUB_WORKSPACE/pages-root/new"
+          cp -a dist/. "$GITHUB_WORKSPACE/pages-root/new/"
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/pages-root/new/preview-sha.txt"
+
+      - name: Verify combined Pages tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s pages-root/index.html
+          test -s pages-root/robots.txt
+          test -s pages-root/new/index.html
+          test -s pages-root/new/Belyakov_en_light.pdf
+          test -s pages-root/new/preview-sha.txt
+          grep -q '/CV/new/' pages-root/new/index.html
+          ! grep -R -n 'releases/latest/download/' pages-root >/dev/null
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: pages-root
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        # pages_build_version derives from GITHUB_SHA, so every attempt gets a
+        # fresh deployment id — a failed deployment id is never reused.

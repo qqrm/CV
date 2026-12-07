@@ -16,7 +16,6 @@ typst/**/*.pdf
 /dist/
 docs/index.html
 docs/ru/index.html
-docs/avatar.jpg
 docs/**/*.pdf
 
 # WASM/trunk artifacts

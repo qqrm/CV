@@ -1,28 +1,34 @@
 # Alexey Belyakov
 
-**Head of Engineering**
-AI Transformation • Agentic Software Development • Systems Engineering
+**Head of Engineering — AI-native Software Factory**
+Agentic SDLC • DevOps • DevSecOps/AppSec • SRE
 
 Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/qqrm • GitHub: github.com/qqrm • Moscow · open to relocation
 
 ## Summary
-Engineering leader specializing in AI transformation of software engineering organizations. 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%.
+Head of Engineering building an AI-native software factory: agents execute application, platform, infrastructure, test, security and reliability engineering under explicit architecture, quality gates and human accountability. Generating code is cheap; only uncompromising engineering creates value. The operating model combines agentic SDLC, task decomposition, orchestration, independent verification, DevOps, DevSecOps/AppSec, SRE, observability, test automation, performance and reliability engineering. As Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I trained engineers to work with agents and governed delivery where LLM agents write all of the code. Selected highlights: a full C++→Rust migration of a software-defined storage product, 400K+ LOC in the migrated project, ≈1.2M Rust lines written in the first four months including rewrites. My focus is leading AI-first engineering teams and scaling the software-factory model across engineering organizations, while retaining deep hands-on technical judgment in systems engineering.
 
-I design AI-native engineering operating models that turn coding agents into a governed production delivery capability: task decomposition, explicit contracts, orchestration, independent verification, security, cost controls and evidence-based acceptance. Most recently, I deliberately returned to a hands-on Staff Engineer role to validate this model on a production software-defined storage product, leading its C++ to Rust migration in a two-engineer team with agent-written code. My focus is scaling these practices across engineering organizations while retaining human accountability for architecture, reliability and delivery outcomes.
+Engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽260M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
 
-Target roles: Head of Engineering, Director of Engineering, AI Engineering Transformation Lead, CTO in a product company.
+Target roles: Head of Engineering, Director of Engineering, Engineering Manager of AI-first teams, AI Engineering Transformation Lead, CTO in a product company.
 
 ## Core competencies
 **Engineering leadership:** engineering org design, Agile, Scrum and Kanban processes, running 1:1s, performance reviews, headcount planning, goal setting, hiring and onboarding, growing tech leads, ownership models, architecture governance, roadmap, delivery and release management, stakeholder management, technical-debt management.
 
-**AI transformation and agentic software delivery:** engineering operating model design, engineering productivity, change management, AI adoption in engineering organizations, agentic SDLC, coding-agent workflows (Claude Code, Codex, MCP), agent harness and skill design, context and token optimization, task decomposition and isolation, executable acceptance, CI verification gates, effective AI review of AI-generated code, behavioral equivalence testing.
+**AI-native software factory and agentic SDLC:** agents for application, platform, infrastructure, test, security and reliability engineering; engineering operating model design, coding-agent workflows (Claude Code, Codex, MCP), agent harness and skill design, context optimization, task decomposition and isolation, orchestration, executable acceptance, independent AI review and human accountability.
 
-**DevOps:** CI/CD pipelines, GitOps, Kubernetes, containerized and virtualized test environments, build and cache infrastructure, observability.
+**DevOps and Platform Engineering:** CI/CD pipelines, merge trains, GitOps, Kubernetes, containerized and virtualized test environments, disposable environments, build and cache infrastructure, reproducible artifacts, retained provenance and developer tooling.
 
-**DevSecOps and AppSec:** supply-chain security, secret scanning, SAST, infrastructure and configuration linting, protected merge flow.
+**DevSecOps and AppSec:** supply-chain security, SAST, software composition analysis, secret scanning, container and infrastructure/configuration scanning, dependency policy, protected merge flow and security quality gates.
+
+**SRE, monitoring and observability:** metrics, logs and tracing, alerting, SLIs/SLOs, error budgets, incident lifecycle, root-cause analysis, reliability and recovery metrics, operational readiness and capacity engineering.
+
+**Quality Engineering and test automation:** test strategy, coverage gates, unit, integration, API regression and full-stack E2E testing, differential, property-based, mutation, fuzz and formal verification, behavioral equivalence, durability, crash/power-loss and integrity-soak testing.
+
+**Performance and Reliability Engineering:** load and performance testing, throughput and p99 latency budgets, controlled benchmarks, CPU/NUMA qualification, performance provenance, resilience, recovery and production-critical reliability validation.
 
 ## How I work with coding agents
-- **Honest division of labor:** agents write all of the code in my current team; my work is the engineering system around them — from decomposition and contracts to verification and final acceptance. Accountability stays with the human.
+- **Honest division of labor:** agents write all of the code in my current engineering chapter; my work is the management and verification system around them — from decomposition and contracts to tooling, quality gates and final acceptance. Accountability stays with the human.
 - **Portable harness:** one operating model across harnesses; parallel agents isolated in disposable environments.
 - **Model-task fit:** model choice is the single largest factor in agent effectiveness.
 - **The boundary I push:** maximum delegation without losing quality or accountability — humans keep intent, constraints and accountability, not routine implementation.
@@ -31,39 +37,26 @@ Target roles: Head of Engineering, Director of Engineering, AI Engineering Trans
 
 ## Experience
 
-### Staff Engineer — Rust & Agentic Engineering • NDA
+### Chapter Lead — Rust & Agentic Engineering • NDA
 *July 2025 – Present*
 
-A Russian infrastructure software vendor (~300 people, name under NDA). Own the technical side of my domain — a production software-defined storage product — after completing its end-to-end migration from C++ to Rust. LLM agents wrote all of the code; architecture, execution model, acceptance and delivery were mine throughout.
+A Russian infrastructure software vendor (~300 people, name under NDA). Report directly to the CTO (CEO-2). Own the chapter's engineering operating model: agentic delivery, verification, tooling adoption and engineer enablement. LLM agents write all of the code; architecture, orchestration, acceptance and delivery remain under my management. One proof point: the domain product — production software-defined storage — was migrated end-to-end from C++ to Rust under this model.
 
 Key results:
+- **Software factory scope** — agents work across application, platform, infrastructure, test, security and reliability engineering; CI/CD, test automation and coverage gates, observability, incident readiness and performance/reliability budgets are governed as one delivery system.
 - **400k+ lines of code in the product after the C++→Rust migration** — all of it written by agents (the Rust core: ≈1.2M lines written in the first four months, rewrites included); executable behavioral-equivalence gates and performance budgets on production-critical workloads.
 - **Pinned semantic oracle** — the original C++ system frozen as an isolated golden reference; Rust behavior is checked against it by scheduled differential runs.
 - **Proof-carrying acceptance** — a migration claim lands only when reference behavior, component owner, executable gate and retained artifact agree; a green CI alone proves nothing.
 - **Governed agent operating model** — repository policies, isolated tasks, explicit budgets and stop conditions, independent review: architecture drift and gratuitous abstractions do not survive.
 - **Tiered verification** — MR and merge-train gates; scheduled differential, property-based, mutation, fuzz and formal checks, full-stack E2E and AppSec controls; durability scenarios (reopen/replay, crash windows, power loss, raw-device, integrity soaks) with explicit confidence boundaries.
 - **CI and lab platform** — GitLab fast lanes and full gates, disposable environments, shared compiler cache, exact merge-train validation; performance qualification on an isolated target: CPU/NUMA pinning, controlled I/O preflight, retained provenance, alternating Original/Rust runs, throughput and p99 latency budgets.
-- **Team** — the second engineer is now ready to own the migrated product; architecture, acceptance and delivery practices packaged for the company's next AI-first projects.
-- **Direct agent-tooling spend** — $1.2K for the entire migration (three $200/mo subscriptions across two engineers, two months) — two orders of magnitude below the token bills GitHub ($120K) and Bun ($165K) published for migrations of comparable scale (table below).
-- **Full cost including payroll** — ~$70K (~12 engineer-months × $5–6K + $1.2K of subscriptions) — less than GitHub and Bun spent on tokens alone; pre-agent migrations of this scale took years and were measured in millions (table below).
-
-Comparison with published migrations — direct agent spend and full cost:
-
-| Migration | Scale and timeline | Direct agent spend | Full cost |
-| --- | --- | --- | --- |
-| [Government system (published study)](https://research.vu.nl/files/229574141/Cost_driven_software_migration.pdf) | 4 years; 156 + 78 person-months; 95 of 126 use cases | \* | €5M (budget) |
-| [GitHub: Copilot runtime, TypeScript → Rust](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) | 430K lines of source → 800K+ lines of Rust; 14.5 weeks | ~$120K — actual token bill | >$130K — lower bound |
-| [Bun: Zig → Rust](https://bun.com/blog/bun-in-rust) | ~1M lines; up to 64 agents in parallel; full test suite green in 11 days | ~$165K — estimated at API rates | >$175K — lower bound |
-| **This migration: production software-defined storage, C++ → Rust** | **400K+ lines in the project; core — ≈1.2M lines in the first 4 months, rewrites included** | **$1.2K — actual subscriptions** | **~$70K — incl. payroll: ~12 eng-months × $5–6K + subscriptions** |
-
-\* Migration carried out without coding agents. Only direct agent spend is directly comparable; full budgets are almost never disclosed. Lower bounds for GitHub and Bun — published token spend plus publicly known engineer time (~3 weeks and ~11 days of one engineer) at ~$20K/mo.
-
+- **Chapter enablement** — train engineers to work with coding agents, present agentic delivery practices, and introduce systems-development improvements and supporting tools where they fit company workflows.
 **Stack:** Rust, C++, GitLab CI/CD and merge trains, Docker, Dev Containers, sccache, Cargo/xtask, cargo-nextest, proptest, cargo-mutants, cargo-fuzz, Kani, LikeC4/MCP, Claude Code, Codex, cargo-deny, OSV-Scanner, Semgrep, Trivy, Gitleaks.
 
 ### Head of Development • Inline Group
 *March 2023 – July 2025*
 
-Created ASEZ 2.0 — an enterprise e-procurement system for a large state-owned enterprise customer (oil & gas) — and took it from a single planning module to twenty modules, release and production, where it runs to this day. Organization of up to 45 specialists and 5+ cross-functional teams through team and tech leads; owned technical strategy, architecture, development and infrastructure budget, TCO and cost optimization.
+Created ASEZ 2.0 — an enterprise e-procurement system for a large state-owned enterprise customer (oil & gas), contract value ₽260M — and delivered it on a tight deadline: built the team from scratch, set up the engineering process, and took the product from a single planning module to twenty modules, release and production, where it runs to this day. Organization of up to 45 specialists and 5+ cross-functional teams through team and tech leads; owned technical strategy, architecture, development and infrastructure budget, TCO and cost optimization.
 
 Key results:
 - **Engineering from scratch** — service ownership, architecture review, release-readiness rules, technical decision loop; implemented Agile, Scrum and Kanban; made key hires and grew tech leads.

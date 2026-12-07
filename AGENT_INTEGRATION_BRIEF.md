@@ -13,7 +13,7 @@ The CV must score strongly with LLM/ATS-style evaluation for AI adoption, AI-ass
 ## Positioning
 Primary positioning:
 
-**CTO / Head of Engineering / Fractional CTO - AI-enabled engineering teams**
+**Head of Engineering - AI-native Software Factory**
 
 Secondary positioning:
 
@@ -21,7 +21,7 @@ Secondary positioning:
 
 Do not reduce the candidate to “Rust developer” or “AI tools user”. The intended positioning is:
 
-> Engineering leader who builds AI-enabled engineering organizations, turns AI-agent adoption into a controlled production engineering system, and retains CTO/Head-level ownership over architecture, delivery governance, quality, reliability, and performance.
+> Engineering leader who builds an AI-native software factory: agents execute application, platform, infrastructure, test, security and reliability engineering under human architecture, delivery governance, quality, reliability and performance ownership.
 
 ## Files changed
 - `.github/workflows/post-deploy-verify.yml`
@@ -35,13 +35,14 @@ Do not reduce the candidate to “Rust developer” or “AI tools user”. The 
 - `templates/resume.typ`
 
 ## Rendering changes
-The role title and subtitle are kept in the top-level hero/header area and now match the CTO/Head/Fractional CTO positioning:
+The current role title and subtitle are kept in the top-level hero/header area. The title states the target Head of Engineering positioning, supported by prior Head of Development experience; the current Chapter Lead role remains explicit in the experience section:
 
-- Typst/PDF: `templates/resume.typ` renders a cleaner PDF header with the title/subtitle, service-labeled contact links, compact margins, and an Inter-first font stack with Noto Sans fallback for Cyrillic rendering.
-- Web: `src/lib.rs` renders the same title/subtitle under the name in the hero header.
+- Typst/PDF: `templates/resume.typ` mirrors the web's black/lime AI-first hero and always embeds `content/avatar.jpg` as a compact first-page portrait. This asset is PDF-only so a future portrait replacement requires no template change.
+- Web: `src/lib.rs` leads with AI-agent adoption and production evidence, keeps the web hero dog-free, shows a labeled light/dark theme toggle, and exposes separate light/dark PDF links.
 - Web markdown rendering strips the raw Markdown heading/title area up to the first `##` section, so the Markdown can retain title/subtitle text for LLM parsing without duplicating it in the rendered site.
 - Pages output includes static machine-readable artifacts: `/cv.md`, `/cv_ru.md`, `/cv.txt`, `/cv_ru.txt`, `/cv.html`, `/cv_ru.html`, and `/llms.txt`.
-- CI: `.github/actions/build-pdfs/action.yml` installs Noto Sans and Liberation Sans, and tries to install Inter. The Typst font stack is Inter-first with Noto Sans as the main Cyrillic fallback.
+- CI: `.github/actions/build-pdfs/action.yml` validates bundled Noto Sans fonts, localized hero text, rendered light/dark backgrounds, the shared lime panel, and a first-page photograph of at least 100×100 pixels in every PDF. The Typst font stack is Noto Sans first with Libertinus Serif fallback.
+- Regression contract: never remove or weaken the PDF portrait gate. A PDF without its required photograph is a critical CI failure. The action includes a negative self-test that must reject a text-only PDF and a separate mismatched-theme self-test.
 
 ## Content changes
 The English and Russian CVs are written around five signals:
@@ -80,15 +81,16 @@ Do not remove these terms unless replacing them with stronger equivalent wording
 Check that the candidate is comfortable publishing these claims:
 
 - “15+ years in software engineering”
-- “5 years in engineering leadership”
+- “7+ years in engineering leadership”
 - “engineering organization of up to 45 specialists and 5+ cross-functional teams”
 - “20 services”
 - “task-to-release lead time by 50%”
 - “API regression pipeline from 30 minutes to 5-7 minutes”
 - “1-2 production defects per quarter after service stabilization”
-- “~200k LOC C++ codebase”
-- “initial three-month delivery milestone”
-- “lead a small Rust engineering team”
+- “ASEZ 2.0 contract value ₽260M, delivered on a tight deadline with a team built from scratch”
+- “400K+ lines in the migrated project”
+- “≈1.2M lines written in the Rust core during the first four months, rewrites included”
+- “Chapter Lead reporting directly to the CTO (CEO-2)”
 - “train engineers to operate coding agents”
 
 If any claim is too sensitive, replace it with a less specific but still strong formulation. Do not invent metrics.
