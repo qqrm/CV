@@ -287,7 +287,7 @@ async function main() {
     }
 
     for (const lang of ['en', 'ru']) {
-      for (const width of [320, 375, 1440]) {
+      for (const width of [320, 375, 768, 1440]) {
         await check(`cv-${lang}-${width}`, width, 'light', async (page, requests) => {
           const expectedHrefs = {
             light: `/CV/Belyakov_${lang}_light.pdf`,
@@ -387,7 +387,7 @@ async function main() {
     results.failed = results.checks.filter((check) => !check.passed).length;
     await fs.writeFile(path.join(output, 'results.json'), `${JSON.stringify(results, null, 2)}\n`);
     console.log(`Browser QA: ${results.passed} passed, ${results.failed} failed`);
-    if (results.fatalError || results.failed || results.checks.length !== 30) process.exitCode = 1;
+    if (results.fatalError || results.failed || results.checks.length !== 32) process.exitCode = 1;
   }
 }
 

@@ -613,6 +613,7 @@ mod tests {
                 "$200",
                 "direct agent tooling",
                 "прямые затраты на агент",
+                "rewrites).",
             ] {
                 assert!(
                     !normalized.contains(forbidden),
