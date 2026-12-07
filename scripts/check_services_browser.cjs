@@ -147,7 +147,7 @@ async function main() {
             const style = getComputedStyle(button);
             const bounds = button.getBoundingClientRect();
             return {
-              href: button.getAttribute('href'), height: bounds.height, width: bounds.width,
+              href: button.getAttribute('href'), height: Math.round(bounds.height), width: Math.round(bounds.width),
               background: style.backgroundColor, border: style.border, color: style.color,
               font: style.fontFamily, fontSize: style.fontSize, fontWeight: style.fontWeight,
             };
