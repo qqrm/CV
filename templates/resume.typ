@@ -19,14 +19,22 @@
     light: (
       background: rgb("#f1f2ed"),
       text: rgb("#111318"),
+      copy: rgb("#363b44"),
       muted: rgb("#626974"),
+      accent: rgb("#315efb"),
       link: rgb("#234dcc"),
+      raised: rgb("#e5e7df"),
+      border: rgb("#cbd0c7"),
     ),
     dark: (
       background: rgb("#0d0f13"),
       text: rgb("#f0f2ec"),
+      copy: rgb("#c6cad2"),
       muted: rgb("#a0a6b0"),
+      accent: rgb("#b7c5ff"),
       link: rgb("#b7c5ff"),
+      raised: rgb("#20242b"),
+      border: rgb("#353a43"),
     ),
   )
   #let palette = themes.at(theme, default: themes.light)
@@ -40,10 +48,6 @@
   #set page(fill: palette.background, margin: (x: 1.15cm, y: 1.1cm))
   #set text(font: ("Noto Sans", "Libertinus Serif"), size: 9.3pt, fill: palette.text)
   #set par(leading: if lang == "ru" { 0.72em } else { 0.62em })
-  #show heading.where(level: 3): it => [
-    #v(0.85em)
-    #it
-  ]
   #show link: set text(fill: palette.link)
   #let default_name = if lang == "ru" { "Алексей Беляков" } else { "Alexey Belyakov" }
   #let name = if name == none { default_name } else { name }
@@ -186,10 +190,100 @@
     lines.slice(summary_start)
   }
   #let replaced_md = trimmed_lines.join("\n")
+
+  #let section_heading(body, first: false) = block(
+    width: 100%,
+    sticky: true,
+    above: if first { 0em } else { 2.2em },
+    below: 1em,
+  )[
+    #grid(
+      columns: (auto, 1fr),
+      column-gutter: 12pt,
+      align: horizon,
+      [#set text(fill: palette.text, size: 15pt, weight: "bold")
+       #body],
+      [#line(length: 100%, stroke: 0.6pt + palette.border)],
+    )
+  ]
+
+  #let role_heading(body) = block(
+    width: 100%,
+    sticky: true,
+    above: 1.8em,
+    below: 0.65em,
+  )[
+    #line(length: 100%, stroke: 0.6pt + palette.border)
+    #v(0.55em)
+    #set text(fill: palette.text, size: 11.5pt, weight: "bold")
+    #body
+  ]
+
+  #let styled_body(body) = [
+    #set text(size: 9.3pt, fill: palette.copy)
+    #set par(leading: 0.75em, spacing: 0.95em)
+    #set list(
+      indent: 0.75em,
+      body-indent: 0.5em,
+      spacing: 0.55em,
+      marker: text(fill: palette.accent, weight: "bold")[•],
+    )
+    #set enum(indent: 0.75em, body-indent: 0.5em, spacing: 0.55em)
+    #show strong: set text(fill: palette.text)
+    #show emph: set text(fill: palette.muted)
+    #show link: set text(fill: palette.link, weight: "bold")
+    #show heading.where(level: 2): it => section_heading(it.body)
+    #show heading.where(level: 3): it => role_heading(it.body)
+    #body
+  ]
+
+  #let render_body(md) = styled_body(cmarker.render(md))
+
+  #let render_first_page(md) = [
+    #let chunks = md.split("\n\n")
+    #assert(
+      chunks.len() >= 4 and chunks.at(0).starts-with("## "),
+      message: "Summary must contain a heading and three paragraphs",
+    )
+    #styled_body([
+      #section_heading(chunks.at(0).slice(3), first: true)
+      #block(
+        width: 100%,
+        above: 0em,
+        below: 1.5em,
+        stroke: (left: 2pt + palette.accent),
+        inset: (left: 10pt),
+      )[
+        #set text(fill: palette.text, size: 10.3pt)
+        #set par(leading: 0.72em)
+        #cmarker.render(chunks.at(1))
+      ]
+      #block(width: 100%, above: 0em, below: 1.5em)[
+        #cmarker.render(chunks.at(2))
+      ]
+      #block(
+        width: 100%,
+        above: 0em,
+        below: 1em,
+        fill: palette.raised,
+        radius: 6pt,
+        inset: 9pt,
+      )[
+        #set text(fill: palette.text, size: 9pt, weight: "bold")
+        #cmarker.render(chunks.at(3))
+      ]
+      #cmarker.render(chunks.slice(4).join("\n\n"))
+    ])
+  ]
+
   #let render_pages(pages, i: 0) = if i >= pages.len() {
     []
   } else [
-    #cmarker.render(pages.at(i))
+    #if i == 0 {
+      render_first_page(pages.at(i))
+    } else {
+      render_body(pages.at(i))
+    }
     #if i + 1 < pages.len() [
       #pagebreak()
       #render_pages(pages, i: i + 1)

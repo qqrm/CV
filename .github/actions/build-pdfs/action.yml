@@ -291,3 +291,43 @@ runs:
             done
           done
         done
+
+    - name: Validate frontend typography and layout in PDFs
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        for lang in en ru; do
+          for theme in light dark; do
+            pdf="typst/$lang/Belyakov_${lang}_${theme}.pdf"
+            echo "Checking frontend body typography and layout in $pdf"
+            python3 scripts/check_pdf_design.py "$pdf" "$lang" "$theme"
+          done
+        done
+
+        validation_tmp=$(mktemp -d)
+        selftest_src="typst/en/.unstyled_body_selftest.typ"
+        trap 'rm -rf "$validation_tmp"; rm -f "$selftest_src"' EXIT
+        cat >"$selftest_src" <<'TYPST'
+        #set text(font: "Noto Sans", size: 9.3pt)
+        Summary
+
+        Head of Engineering building an AI-native software factory: sample lead paragraph.
+
+        Engineering manager with 15+ years in software development.
+
+        Target roles: Head of Engineering.
+        TYPST
+        "$RUNNER_TEMP/typst-bin/typst" compile \
+          --root . --font-path content/fonts \
+          "$selftest_src" "$validation_tmp/unstyled-body.pdf"
+
+        if output=$(python3 scripts/check_pdf_design.py "$validation_tmp/unstyled-body.pdf" en light 2>&1); then
+          echo "Validator accepted a PDF without frontend body typography" >&2
+          exit 1
+        fi
+        if [[ "$output" != *"Summary heading does not match frontend scale"* ]]; then
+          echo "Unstyled-body self-test failed for an unexpected reason: $output" >&2
+          exit 1
+        fi
+        echo "PASS unstyled-body self-test: validator rejected default typography"
