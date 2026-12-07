@@ -299,12 +299,16 @@ async function main() {
           const expectedFactory = lang === 'en' ? {
             keywords: 'Agents for application, platform, infrastructure, test, security and reliability engineering',
             record: 'Software factory proof — C++ → Rust',
-            contract: '₽260M',
+            thirdValue: '₽260M',
+            thirdLabel: 'End-to-end delivery of an enterprise procurement system — team, engineering and production',
+            leadership: '45 people',
             bodyTerms: ['AI-native software factory', 'Quality Engineering', 'coverage gates', 'Reliability Engineering'],
           } : {
             keywords: 'Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности',
             record: 'Software factory: доказательства — C++ → Rust',
-            contract: '260 млн ₽',
+            thirdValue: '260 млн ₽',
+            thirdLabel: 'End-to-end delivery закупочной системы — команда, инженерия и запуск в production',
+            leadership: '45 человек',
             bodyTerms: ['AI-native software factory', 'Quality Engineering', 'coverage gates', 'Reliability Engineering'],
           };
           const assertCvState = async (theme) => {
@@ -323,7 +327,9 @@ async function main() {
             );
             assert.equal(await page.locator('.factory-keywords').textContent(), expectedFactory.keywords);
             assert.equal(await page.locator('.record-title').textContent(), expectedFactory.record);
-            assert.match(await page.locator('.leadership-line').textContent(), new RegExp(expectedFactory.contract));
+            assert.equal(await page.locator('.record-item:nth-child(3) dd').textContent(), expectedFactory.thirdValue);
+            assert.equal(await page.locator('.record-item:nth-child(3) dt').textContent(), expectedFactory.thirdLabel);
+            assert.match(await page.locator('.leadership-line').textContent(), new RegExp(expectedFactory.leadership));
             assert.equal(await page.locator('.hero img').count(), 0, 'The web hero must stay dog-free');
             const link = page.locator('.pdf-download');
             await link.waitFor({ state: 'visible' });
@@ -347,6 +353,10 @@ async function main() {
             assert.ok(bodyText.includes(term), `Missing ${term} in rendered ${lang} CV`);
           }
           assert.ok(!bodyText.includes('280'), 'Stale contract value must not return');
+          const renderedText = (await page.locator('main').innerText()).toLowerCase();
+          for (const forbidden of ['$2.4k', '$2,4', 'subscription', 'подписк', '$200', 'direct agent tooling', 'прямые затраты на агент']) {
+            assert.ok(!renderedText.includes(forbidden), `Obsolete tooling-spend content rendered: ${forbidden}`);
+          }
           await assertCvState('light');
           for (const pdf of Object.values(expectedHrefs)) {
             const response = await page.request.get(`${origin}${pdf}`);

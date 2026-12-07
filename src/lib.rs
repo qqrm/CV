@@ -174,7 +174,7 @@ impl Language {
                 statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
                 factory_keywords: "Agents for application, platform, infrastructure, test, security and reliability engineering",
                 record_label: "Software factory proof — C++ → Rust",
-                leadership: "Engineering leadership: ₽260M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
+                leadership: "Engineering leadership: up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
                 proof: [
                     ProofPoint {
                         value: "400K+",
@@ -185,8 +185,8 @@ impl Language {
                         label: "≈1.2M Rust lines written, rewrites included",
                     },
                     ProofPoint {
-                        value: "$2.4K",
-                        label: "Direct tooling spend only: 3 subscriptions × 4 months × $200",
+                        value: "₽260M",
+                        label: "End-to-end delivery of an enterprise procurement system — team, engineering and production",
                     },
                 ],
             },
@@ -197,7 +197,7 @@ impl Language {
                 statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
                 factory_keywords: "Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности",
                 record_label: "Software factory: доказательства — C++ → Rust",
-                leadership: "Инженерное лидерство: контракт 260 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
+                leadership: "Инженерное лидерство: до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
                 proof: [
                     ProofPoint {
                         value: "400K+",
@@ -208,8 +208,8 @@ impl Language {
                         label: "≈1,2 млн строк Rust с учётом переписываний",
                     },
                     ProofPoint {
-                        value: "$2,4 тыс.",
-                        label: "Только прямые затраты на инструменты: 3 подписки × 4 месяца × $200",
+                        value: "260 млн ₽",
+                        label: "End-to-end delivery закупочной системы — команда, инженерия и запуск в production",
                     },
                 ],
             },
@@ -548,10 +548,12 @@ mod tests {
         assert!(Language::En.hero().factory_keywords.contains("platform"));
         assert!(Language::Ru.hero().factory_keywords.contains("безопасности"));
         assert_eq!(Language::En.hero().proof[0].value, "400K+");
-        assert_eq!(Language::En.hero().proof[2].value, "$2.4K");
+        assert_eq!(Language::En.hero().proof[2].value, "₽260M");
+        assert!(Language::En.hero().proof[2].label.contains("End-to-end delivery"));
         assert_eq!(Language::Ru.hero().headline, "ИИ-агенты");
         assert_eq!(Language::Ru.hero().proof[1].value, "4 месяца");
-        assert_eq!(Language::Ru.hero().proof[2].value, "$2,4 тыс.");
+        assert_eq!(Language::Ru.hero().proof[2].value, "260 млн ₽");
+        assert!(Language::Ru.hero().proof[2].label.contains("закупочной системы"));
     }
 
     #[test]
@@ -572,8 +574,12 @@ mod tests {
             Language::Ru.hero().record_label,
             "Software factory: доказательства — C++ → Rust"
         );
-        assert!(Language::En.hero().leadership.contains("₽260M"));
-        assert!(Language::Ru.hero().leadership.contains("260 млн ₽"));
+        assert!(Language::En.hero().proof[2].value.contains("₽260M"));
+        assert!(Language::Ru.hero().proof[2].value.contains("260 млн ₽"));
+        assert!(Language::En.hero().leadership.contains("45 people"));
+        assert!(Language::Ru.hero().leadership.contains("45 человек"));
+        assert!(!Language::En.hero().leadership.contains("260"));
+        assert!(!Language::Ru.hero().leadership.contains("260"));
         assert!(!Language::En.hero().leadership.contains("280"));
         assert!(!Language::Ru.hero().leadership.contains("280"));
     }
@@ -598,6 +604,21 @@ mod tests {
             }
             assert!(markdown.contains("260"));
             assert!(!markdown.contains("280"));
+            let normalized = markdown.to_lowercase();
+            for forbidden in [
+                "$2.4k",
+                "$2,4",
+                "subscription",
+                "подписк",
+                "$200",
+                "direct agent tooling",
+                "прямые затраты на агент",
+            ] {
+                assert!(
+                    !normalized.contains(forbidden),
+                    "obsolete tooling-spend content {forbidden} in {language:?}"
+                );
+            }
         }
     }
 

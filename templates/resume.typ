@@ -58,13 +58,13 @@
       headline_accent: "Я отвечаю за production.",
       statement: "Генерировать код дёшево. Ценность даёт только бескомпромиссная инженерия: архитектура, верификация, безопасность и ответственность. Именно она превращает ИИ-агентов в production-систему.",
       factory: "Агенты для приложений, платформенной и инфраструктурной инженерии, тестирования, безопасности и надёжности",
-      leadership: "Инженерное лидерство: контракт 260 млн ₽ · до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
+      leadership: "Инженерное лидерство: до 45 человек / 5+ команд · путь от задачи до релиза в 2 раза короче.",
       record: "Software factory: доказательства — C++ → Rust",
       loc_label: "Строк в промышленном проекте после миграции — весь код написали агенты",
       time: "4 месяца",
       time_label: "≈1,2 млн строк Rust с учётом переписываний",
-      cost: "$2,4 тыс.",
-      cost_label: "Только прямые затраты на инструменты: 3 подписки × 4 месяца × $200",
+      contract: "260 млн ₽",
+      contract_label: "End-to-end delivery закупочной системы — команда, инженерия и запуск в production",
     )
   } else {
     (
@@ -73,13 +73,13 @@
       headline_accent: "I own production.",
       statement: "Generating code is cheap. Only uncompromising engineering has value. Architecture, verification, security and accountability turn coding agents into a production system.",
       factory: "Agents for application, platform, infrastructure, test, security and reliability engineering",
-      leadership: "Engineering leadership: ₽260M contract · up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
+      leadership: "Engineering leadership: up to 45 people / 5+ teams · 2× shorter task-to-release lead time.",
       record: "Software factory proof — C++ → Rust",
       loc_label: "Lines in the migrated production project — every line written by agents",
       time: "4 months",
       time_label: "≈1.2M Rust lines written, rewrites included",
-      cost: "$2.4K",
-      cost_label: "Direct tooling spend only: 3 subscriptions × 4 months × $200",
+      contract: "₽260M",
+      contract_label: "End-to-end delivery of an enterprise procurement system — team, engineering and production",
     )
   }
   #let contact_labels = if lang == "ru" {
@@ -153,7 +153,7 @@
         #v(12pt)
         #line(length: 100%, stroke: 0.5pt + rgb("#a9c52f"))
         #v(12pt)
-        #proof_item(copy.cost, copy.cost_label)
+        #proof_item(copy.contract, copy.contract_label)
       ],
     )
   ]

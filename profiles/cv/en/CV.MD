@@ -6,7 +6,7 @@ Agentic SDLC • DevOps • DevSecOps/AppSec • SRE
 Contacts: qqrm@vivaldi.net • Telegram: @leqqrm • LinkedIn: linkedin.com/in/qqrm • GitHub: github.com/qqrm • Moscow · open to relocation
 
 ## Summary
-Head of Engineering building an AI-native software factory: agents execute application, platform, infrastructure, test, security and reliability engineering under explicit architecture, quality gates and human accountability. Generating code is cheap; only uncompromising engineering creates value. The operating model combines agentic SDLC, task decomposition, orchestration, independent verification, DevOps, DevSecOps/AppSec, SRE, observability, test automation, performance and reliability engineering. As Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I trained engineers to work with agents and governed delivery where LLM agents write all of the code. Selected highlights: a full C++→Rust migration of a software-defined storage product, 400K+ LOC in the migrated project, ≈1.2M Rust lines written in the first four months including rewrites, and $2.4K in direct tooling spend (3 subscriptions × 4 months × $200). My focus is leading AI-first engineering teams and scaling the software-factory model across engineering organizations, while retaining deep hands-on technical judgment in systems engineering.
+Head of Engineering building an AI-native software factory: agents execute application, platform, infrastructure, test, security and reliability engineering under explicit architecture, quality gates and human accountability. Generating code is cheap; only uncompromising engineering creates value. The operating model combines agentic SDLC, task decomposition, orchestration, independent verification, DevOps, DevSecOps/AppSec, SRE, observability, test automation, performance and reliability engineering. As Chapter Lead at an infrastructure software vendor, reporting directly to the CTO (CEO-2), I trained engineers to work with agents and governed delivery where LLM agents write all of the code. Selected highlights: a full C++→Rust migration of a software-defined storage product, 400K+ LOC in the migrated project, ≈1.2M Rust lines written in the first four months including rewrites). My focus is leading AI-first engineering teams and scaling the software-factory model across engineering organizations, while retaining deep hands-on technical judgment in systems engineering.
 
 Engineering manager with 15+ years in software development and 7+ years in engineering leadership, from technical lead to ownership of an organization of up to 45 specialists across 5+ cross-functional teams through team and tech leads. My technical foundation is C++/Rust systems engineering, distributed systems and DevOps. Built and scaled engineering teams, owned technical strategy and development and infrastructure budgets, and reduced task-to-release lead time by approximately 50%. Delivered a ₽260M enterprise system on a tight deadline: built the team from scratch, set up the engineering process, and shipped it to production, where it runs to this day.
 
@@ -51,19 +51,6 @@ Key results:
 - **Tiered verification** — MR and merge-train gates; scheduled differential, property-based, mutation, fuzz and formal checks, full-stack E2E and AppSec controls; durability scenarios (reopen/replay, crash windows, power loss, raw-device, integrity soaks) with explicit confidence boundaries.
 - **CI and lab platform** — GitLab fast lanes and full gates, disposable environments, shared compiler cache, exact merge-train validation; performance qualification on an isolated target: CPU/NUMA pinning, controlled I/O preflight, retained provenance, alternating Original/Rust runs, throughput and p99 latency budgets.
 - **Chapter enablement** — train engineers to work with coding agents, present agentic delivery practices, and introduce systems-development improvements and supporting tools where they fit company workflows.
-- **Direct agent-tooling spend** — $2.4K for the entire migration: three $200/month subscriptions for four months.
-
-Direct agent tooling spend — against published industry cases:
-
-| Migration | Scale and timeline | Direct agent and tooling spend |
-| --- | --- | --- |
-| [Government system (published study)](https://research.vu.nl/files/229574141/Cost_driven_software_migration.pdf) | 4 years; 156 + 78 person-months; 95 of 126 use cases | \* |
-| [GitHub: Copilot runtime, TypeScript → Rust](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) | 430K lines of source → 800K+ lines of Rust; 14.5 weeks | ~$120K — actual token bill |
-| [Bun: Zig → Rust](https://bun.com/blog/bun-in-rust) | ~1M lines; up to 64 agents in parallel; full test suite green in 11 days | ~$165K — estimated at API rates |
-| **This migration: production software-defined storage, C++ → Rust** | **400K+ lines in the project; core — ≈1.2M lines in the first 4 months, rewrites included** | **$2.4K — actual subscriptions (3 × 4 months × $200)** |
-
-\* The government migration was carried out without coding agents, so direct agent spend is not applicable. Only direct tooling and token spend is compared here.
-
 **Stack:** Rust, C++, GitLab CI/CD and merge trains, Docker, Dev Containers, sccache, Cargo/xtask, cargo-nextest, proptest, cargo-mutants, cargo-fuzz, Kani, LikeC4/MCP, Claude Code, Codex, cargo-deny, OSV-Scanner, Semgrep, Trivy, Gitleaks.
 
 ### Head of Development • Inline Group

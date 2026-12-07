@@ -92,7 +92,6 @@ Check that the candidate is comfortable publishing these claims:
 - “≈1.2M lines written in the Rust core during the first four months, rewrites included”
 - “Chapter Lead reporting directly to the CTO (CEO-2)”
 - “train engineers to operate coding agents”
-- “$2.4K actual subscription spend: three $200/month subscriptions for four months”
 
 If any claim is too sensitive, replace it with a less specific but still strong formulation. Do not invent metrics.
 
