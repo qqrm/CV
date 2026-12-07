@@ -317,6 +317,12 @@ runs:
         Engineering manager with 15+ years in software development.
 
         Target roles: Head of Engineering.
+
+        Core competencies
+
+        Chapter Lead — Rust & Agentic Engineering
+
+        #list[Honest division of labor: sample]
         TYPST
         "$RUNNER_TEMP/typst-bin/typst" compile \
           --root . --font-path content/fonts \
