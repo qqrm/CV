@@ -219,7 +219,7 @@
     #body
   ]
 
-  #let styled_body(body) = [
+  #let render_body(md) = [
     #set text(size: 9.3pt, fill: palette.copy, weight: "regular")
     #set par(leading: 0.75em, spacing: 0.95em)
     #set list(
@@ -234,10 +234,8 @@
     #show link: set text(fill: palette.link, weight: "bold")
     #show heading.where(level: 2): it => section_heading(it.body)
     #show heading.where(level: 3): it => role_heading(it.body)
-    #body
+    #cmarker.render(md)
   ]
-
-  #let render_body(md) = styled_body(cmarker.render(md))
 
   #let render_first_page(md) = [
     #let chunks = md.split("\n\n")
@@ -245,36 +243,36 @@
       chunks.len() >= 4 and chunks.at(0).starts-with("## "),
       message: "Summary must contain a heading and three paragraphs",
     )
-    #styled_body([
-      #section_heading(chunks.at(0).slice(3), first: true)
-      #block(
-        width: 100%,
-        breakable: true,
-        above: 0em,
-        below: 1.5em,
-        stroke: (left: 2pt + palette.accent),
-        inset: (left: 10pt),
-      )[
-        #set text(fill: palette.text, size: 10.3pt, weight: "regular")
-        #set par(leading: 0.72em)
-        #cmarker.render(chunks.at(1))
-      ]
-      #block(width: 100%, above: 0em, below: 1.5em)[
-        #cmarker.render(chunks.at(2))
-      ]
-      #block(
-        width: 100%,
-        above: 0em,
-        below: 1em,
-        fill: palette.raised,
-        radius: 6pt,
-        inset: 9pt,
-      )[
-        #set text(fill: palette.text, size: 9pt, weight: "bold")
-        #cmarker.render(chunks.at(3))
-      ]
-      #cmarker.render(chunks.slice(4).join("\n\n"))
-    ])
+    #set text(size: 9.3pt, fill: palette.copy, weight: "regular")
+    #set par(leading: 0.75em, spacing: 0.95em)
+    #section_heading(chunks.at(0).slice(3), first: true)
+    #block(
+      width: 100%,
+      breakable: true,
+      above: 0em,
+      below: 1.5em,
+      stroke: (left: 2pt + palette.accent),
+      inset: (left: 10pt),
+    )[
+      #set text(fill: palette.text, size: 10.3pt, weight: "regular")
+      #set par(leading: 0.72em)
+      #cmarker.render(chunks.at(1))
+    ]
+    #block(width: 100%, above: 0em, below: 1.5em)[
+      #cmarker.render(chunks.at(2))
+    ]
+    #block(
+      width: 100%,
+      above: 0em,
+      below: 1em,
+      fill: palette.raised,
+      radius: 6pt,
+      inset: 9pt,
+    )[
+      #set text(fill: palette.text, size: 9pt, weight: "bold")
+      #cmarker.render(chunks.at(3))
+    ]
+    #render_body(chunks.slice(4).join("\n\n"))
   ]
 
   #let render_pages(pages, i: 0) = if i >= pages.len() {
