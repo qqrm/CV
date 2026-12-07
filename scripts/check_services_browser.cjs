@@ -139,6 +139,19 @@ async function main() {
             getComputedStyle(card).gridTemplateColumns.trim().split(/\s+/).length),
           missingAnchors: [...document.querySelectorAll('a[href^="#"]')].map((a) => a.hash.slice(1))
             .filter((id) => !document.getElementById(id)),
+          heroBackground: getComputedStyle(document.querySelector('.services-page .hero')).backgroundColor,
+          heroAccent: getComputedStyle(document.querySelector('.hero-headline-accent')).color,
+          heroTitle: document.querySelector('.services-hero-title').textContent.trim(),
+          domainCount: document.querySelectorAll('.domain-list li').length,
+          contactButtons: [...document.querySelectorAll('#contact .contact-button')].map((button) => {
+            const style = getComputedStyle(button);
+            const bounds = button.getBoundingClientRect();
+            return {
+              href: button.getAttribute('href'), height: Math.round(bounds.height), width: Math.round(bounds.width),
+              background: style.backgroundColor, border: style.border, color: style.color,
+              font: style.fontFamily, fontSize: style.fontSize, fontWeight: style.fontWeight,
+            };
+          }),
         };
       });
       assert.equal(details.lang, lang);
@@ -149,6 +162,18 @@ async function main() {
       assert.deepEqual(details.columns, Array(3).fill(width <= 800 ? 1 : 2));
       assert.deepEqual(details.missingAnchors, []);
       assert.equal(await page.locator('.offer-details li').count(), 12);
+      assert.equal(details.heroBackground, 'rgb(9, 11, 16)', 'B2B hero must use the CV black panel');
+      assert.equal(details.heroAccent, 'rgb(216, 255, 63)', 'B2B hero must use the CV lime accent');
+      assert.match(details.heroTitle, /Agent Delivery/);
+      assert.equal(details.domainCount, 6);
+      assert.equal(details.contactButtons.length, 2, 'Telegram and email must both be buttons');
+      assert.ok(details.contactButtons.some((button) => button.href === 'https://leqqrm.t.me'));
+      assert.ok(details.contactButtons.some((button) => button.href?.startsWith('mailto:qqrm@vivaldi.net')));
+      for (const button of details.contactButtons) {
+        assert.ok(button.height > 0 && button.width > 0, 'Both contact buttons must be visible');
+        assert.deepEqual(button, { ...details.contactButtons[0], href: button.href },
+          'Contact buttons must have identical geometry and computed styling');
+      }
       return details;
     }
 
@@ -228,7 +253,7 @@ async function main() {
             await open(page, servicesPath(lang));
             const details = await inspectServices(page, lang, width, theme);
             assert.deepEqual(requests.filter((url) => /\.wasm(?:\.(?:gz|br))?$/.test(url)), [], 'Services must not load the CV WASM bundle');
-            if (width === 1440 || (width === 375 && theme === 'dark')) {
+            if (width === 1440 || width === 375 || width === 768) {
               await screenshot(page, `${lang}-${width}-${theme}.png`);
             }
             if (width === 1440 && theme === 'dark') {
@@ -243,6 +268,14 @@ async function main() {
       await check(`${lang}-navigation`, 375, 'dark', async (page) => {
         const other = otherLanguage(lang);
         await open(page, servicesPath(lang));
+        const themeControl = page.locator('[data-theme-toggle]');
+        assert.equal(await themeControl.isVisible(), true);
+        await themeControl.click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+        assert.equal(await page.evaluate(() => localStorage.getItem('cv-theme')), 'light');
+        await themeControl.click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+        assert.equal(await page.evaluate(() => localStorage.getItem('cv-theme')), 'dark');
         for (const id of ['agentic', 'automation', 'product']) {
           await page.locator(`.offer-nav a[href="#${id}"]`).click();
           assert.equal(new URL(page.url()).hash, `#${id}`);
@@ -270,6 +303,7 @@ async function main() {
         const other = otherLanguage(lang);
         await open(page, servicesPath(lang));
         await inspectServices(page, lang, 375, 'light');
+        assert.equal(await page.locator('[data-theme-toggle]').isVisible(), false, 'Theme control requires JavaScript');
         await page.locator('.header-contact').click();
         assert.equal(new URL(page.url()).hash, '#contact');
         await page.locator(`.language-switch a[hreflang="${other}"]`).click();
