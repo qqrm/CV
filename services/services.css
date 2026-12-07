@@ -917,9 +917,12 @@ main {
     .hero-lead,
     .hero-note,
     .hero-principle,
+    .hero-eyebrow,
     .contact h2,
     .contact h3,
-    .contact .section-intro > p:not(.eyebrow) {
+    .contact .eyebrow,
+    .contact .section-intro > p:not(.eyebrow),
+    .brief li::marker {
         color: #000000;
     }
 
