@@ -322,7 +322,7 @@ runs:
 
         Chapter Lead — Rust & Agentic Engineering
 
-        #list[Honest division of labor: sample]
+        #h(20pt)Honest division of labor: sample
         TYPST
         "$RUNNER_TEMP/typst-bin/typst" compile \
           --root . --font-path content/fonts \
@@ -352,7 +352,7 @@ runs:
 
         Chapter Lead — Rust & Agentic Engineering
 
-        #list[Honest division of labor: sample]
+        #h(20pt)Honest division of labor: sample
         TYPST
         "$RUNNER_TEMP/typst-bin/typst" compile \
           --root . --font-path content/fonts \
