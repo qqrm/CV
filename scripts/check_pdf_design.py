@@ -100,10 +100,12 @@ def validate(pdf, lang, theme):
 
     body_size = font_size(nodes["second"], fonts)
     for name in ("summary", "core"):
-        if font_size(nodes[name], fonts) < body_size * 1.35:
-            fail(pdf, f"{name} heading does not match frontend scale")
-    if font_size(nodes["experience"], fonts) < body_size * 1.15:
-        fail(pdf, "Experience heading does not match frontend scale")
+        heading_size = font_size(nodes[name], fonts)
+        if heading_size < body_size * 1.35:
+            fail(pdf, f"{name} heading does not match frontend scale: heading {heading_size:.2f}, body {body_size:.2f}")
+    experience_size = font_size(nodes["experience"], fonts)
+    if experience_size < body_size * 1.15:
+        fail(pdf, f"Experience heading does not match frontend scale: heading {experience_size:.2f}, body {body_size:.2f}")
     bullet_size = font_size(nodes["bullet"], fonts)
     bullet_left = float(nodes["bullet"].attrib["left"])
     body_left = float(nodes["second"].attrib["left"])

@@ -239,13 +239,14 @@
 
   #let render_first_page(md) = [
     #let chunks = md.split("\n\n")
+    #let opening = chunks.at(0).split("\n")
     #assert(
-      chunks.len() >= 4 and chunks.at(0).starts-with("## "),
+      chunks.len() >= 3 and opening.len() >= 2 and opening.at(0).starts-with("## "),
       message: "Summary must contain a heading and three paragraphs",
     )
     #set text(size: 9.3pt, fill: palette.copy, weight: "regular")
     #set par(leading: 0.75em, spacing: 0.95em)
-    #section_heading(chunks.at(0).slice(3), first: true)
+    #section_heading(opening.at(0).slice(3), first: true)
     #block(
       width: 100%,
       breakable: true,
@@ -256,10 +257,10 @@
     )[
       #set text(fill: palette.text, size: 10.3pt, weight: "regular")
       #set par(leading: 0.72em)
-      #cmarker.render(chunks.at(1))
+      #cmarker.render(opening.slice(1).join("\n"))
     ]
     #block(width: 100%, above: 0em, below: 1.5em)[
-      #cmarker.render(chunks.at(2))
+      #cmarker.render(chunks.at(1))
     ]
     #block(
       width: 100%,
@@ -270,9 +271,9 @@
       inset: 9pt,
     )[
       #set text(fill: palette.text, size: 9pt, weight: "bold")
-      #cmarker.render(chunks.at(3))
+      #cmarker.render(chunks.at(2))
     ]
-    #render_body(chunks.slice(4).join("\n\n"))
+    #render_body(chunks.slice(3).join("\n\n"))
   ]
 
   #let render_pages(pages, i: 0) = if i >= pages.len() {
