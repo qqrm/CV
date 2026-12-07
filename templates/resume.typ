@@ -180,7 +180,7 @@
     } else {
       md_path
     }
-  #let raw_md = read(cv_path)
+  #let raw_md = read(cv_path).replace("\r\n", "\n").replace("\r", "\n")
   #let replaced_md = raw_md.replace("{NAME}", name)
   #let lines = replaced_md.split("\n")
   #let summary_start = find_first_section(lines)
@@ -220,7 +220,7 @@
   ]
 
   #let styled_body(body) = [
-    #set text(size: 9.3pt, fill: palette.copy)
+    #set text(size: 9.3pt, fill: palette.copy, weight: "regular")
     #set par(leading: 0.75em, spacing: 0.95em)
     #set list(
       indent: 0.75em,
@@ -249,12 +249,13 @@
       #section_heading(chunks.at(0).slice(3), first: true)
       #block(
         width: 100%,
+        breakable: true,
         above: 0em,
         below: 1.5em,
         stroke: (left: 2pt + palette.accent),
         inset: (left: 10pt),
       )[
-        #set text(fill: palette.text, size: 10.3pt)
+        #set text(fill: palette.text, size: 10.3pt, weight: "regular")
         #set par(leading: 0.72em)
         #cmarker.render(chunks.at(1))
       ]

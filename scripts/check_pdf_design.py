@@ -71,25 +71,50 @@ def validate(pdf, lang, theme):
         first = "Head of Engineering, который строит AI-native software factory:"
         second = "Руководитель разработки с 15+"
         roles = "Целевые роли:"
+        bullet = "Честное разделение труда:"
         accent = (183, 197, 255) if theme == "dark" else (49, 94, 251)
     else:
         summary = "Summary"
         first = "Head of Engineering building an AI-native software factory:"
         second = "Engineering manager with 15+"
         roles = "Target roles:"
+        bullet = "Honest division of labor:"
         accent = (183, 197, 255) if theme == "dark" else (49, 94, 251)
 
+    core = "Ключевые компетенции" if lang == "ru" else "Core competencies"
+    experience = "Chapter Lead — Rust & Agentic Engineering"
+    samples = (
+        ("summary", summary),
+        ("first", first),
+        ("second", second),
+        ("roles", roles),
+        ("core", core),
+        ("experience", experience),
+        ("bullet", bullet),
+    )
     nodes = {}
-    for name, prefix in (("summary", summary), ("first", first), ("second", second), ("roles", roles)):
+    for name, prefix in samples:
         nodes[name] = find_text(texts, prefix)
         if nodes[name] is None:
             fail(pdf, f"Missing {name} typography sample")
 
     body_size = font_size(nodes["second"], fonts)
-    if font_size(nodes["summary"], fonts) < body_size * 1.35:
-        fail(pdf, "Summary heading does not match frontend scale")
+    for name in ("summary", "core"):
+        if font_size(nodes[name], fonts) < body_size * 1.35:
+            fail(pdf, f"{name} heading does not match frontend scale")
+    if font_size(nodes["experience"], fonts) < body_size * 1.15:
+        fail(pdf, "Experience heading does not match frontend scale")
+    bullet_size = font_size(nodes["bullet"], fonts)
+    bullet_left = float(nodes["bullet"].attrib["left"])
+    body_left = float(nodes["second"].attrib["left"])
+    if not body_size * 0.9 <= bullet_size <= body_size * 1.1 or bullet_left < body_left + 5:
+        fail(pdf, "List typography or indentation does not match frontend")
     if font_size(nodes["first"], fonts) < body_size * 1.05:
         fail(pdf, "Summary lead paragraph does not match frontend scale")
+    first_family = fonts[nodes["first"].attrib["font"]].attrib.get("family", "")
+    roles_family = fonts[nodes["roles"].attrib["font"]].attrib.get("family", "")
+    if first_family == roles_family:
+        fail(pdf, "Summary lead paragraph must use regular weight")
     if font_size(nodes["roles"], fonts) > body_size * 1.05:
         fail(pdf, "Target roles block has unexpected typography")
 
