@@ -332,7 +332,7 @@
             </ul>
           </article>
           <article class="evidence-item">
-            <h3>webgpu-candles</h3>
+            <h3>webgpu-candles <span class="project-status">Завершённый проект</span></h3>
             <p>Интерактивный график свечей спотового рынка на Rust и WebAssembly: рендеринг на WebGPU с живыми данными Binance, детерминированный стресс-режим на миллион свечей, бенчмарки и браузерные e2e-тесты.</p>
             <ul class="source-links">
               <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/src/infrastructure/rendering/renderer/render_loop.rs">Цикл рендеринга WebGPU</a></li>
@@ -353,17 +353,17 @@
           </article>
           <article class="evidence-item">
             <h3>Better Mail</h3>
-            <p>Поддержка Exchange в открытом клиенте Flectar Mail: крейт EWS для синхронизации почты, отправки, папок, календарей и ответов на приглашения, подключённый к слоям аккаунтов и синхронизации.</p>
+            <p>Поддержка Exchange в Better Mail — форке открытого клиента Flectar Mail: синхронизация почты, отправка, папки, календари и ответы на приглашения через EWS, с подключением к слоям аккаунтов и синхронизации.</p>
             <ul class="source-links">
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/ews/src/lib.rs">Крейт EWS-клиента</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/ews/src/types/operations.rs">SOAP-операции</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/ews/src/interop.rs">Интероп-тесты EWS</a></li>
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/client.rs">Exchange-клиент</a></li>
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/calendar.rs">Синхронизация календаря</a></li>
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/actions.rs">Ответы на приглашения и действия</a></li>
               <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/db/repo/ews.rs">Состояние Exchange-аккаунта</a></li>
             </ul>
           </article>
           <article class="evidence-item">
             <h3>weekly-gh-digest</h3>
-            <p>Serverless Telegram-бот на Rust: дважды в день публикует дайджест GitHub-проектов на основе проверенных данных и работает целиком на GitHub Actions, храня состояние в git-ветках.</p>
+            <p>Serverless Telegram-бот на Rust: ежедневный дайджест GitHub-проектов на основе проверенных данных, работает целиком на GitHub Actions и хранит состояние в git-ветках.</p>
             <ul class="source-links">
               <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/daily_run.py">Ежедневный запуск</a></li>
               <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/test_daily_run.py">Тесты запуска</a></li>
@@ -375,8 +375,8 @@
             <h3>twir-deploy-notify</h3>
             <p>Serverless-мост в Telegram на Rust: разбирает выпуски This Week in Rust, собирает MarkdownV2 и публикует ленту @yatwir из GitHub Actions.</p>
             <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/parser.rs">Парсер выпусков</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/generator.rs">Генератор MarkdownV2</a></li>
+              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/shared/parser.rs">Парсер выпусков</a></li>
+              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/shared/generator_shared.rs">Генератор MarkdownV2</a></li>
               <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/tests/generator.rs">Тесты генератора</a></li>
               <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/.github/workflows/prod.yml">Продакшн-workflow</a></li>
             </ul>
