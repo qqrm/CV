@@ -308,26 +308,47 @@
         <div class="section-intro">
           <p class="eyebrow">Code and checks</p>
           <h2 id="evidence-title">Engineering you can inspect</h2>
-          <p>These public projects show how I treat queues, recovery, test evidence, reproducible artifacts, and delivery automation. Your product receives the same engineering discipline.</p>
+          <p>These public projects show how I integrate AI coding agents, build native and cross-platform products, and automate releases. Your product receives the same engineering discipline.</p>
         </div>
         <div class="evidence-list">
           <article class="evidence-item">
-            <h3>q-cold-rs <span class="project-status">Archived project</span></h3>
-            <p>A Rust project with a dependency-aware task queue, an attempt log, bounded retries, and an adapter for running checks defined in a manifest.</p>
+            <h3>vspomni-rs</h3>
+            <p>A Rust CLI and MCP server that searches past sessions across OpenCode, Codex, Claude Code and Cursor, with pluggable sources and a strict CI pipeline.</p>
             <ul class="source-links">
-              <li><a href="https://github.com/qqrm/q-cold-rs/blob/126374595d150a325bba67ef4113e48d74e93407/src/webapp/queue_graph.rs">Queue and dependencies</a></li>
-              <li><a href="https://github.com/qqrm/q-cold-rs/blob/126374595d150a325bba67ef4113e48d74e93407/src/webapp/queue_worker_recovery.rs">Queue recovery</a></li>
-              <li><a href="https://github.com/qqrm/q-cold-rs/blob/126374595d150a325bba67ef4113e48d74e93407/src/webapp/tests_queue_taskflow_attempts.rs">Attempt log tests</a></li>
-              <li><a href="https://github.com/qqrm/q-cold-rs/blob/126374595d150a325bba67ef4113e48d74e93407/src/adapter/manifest.rs">Check adapter</a></li>
+              <li><a href="https://github.com/qqrm/vspomni-rs/tree/main/src/adapters">Harness adapters</a></li>
+              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/src/mcp.rs">MCP server</a></li>
+              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/tests/mcp.rs">MCP tests</a></li>
+              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/.github/workflows/ci.yml">Strict CI pipeline</a></li>
             </ul>
           </article>
           <article class="evidence-item">
-            <h3>qqrm/CV</h3>
-            <p>This site's CI runs Rust tests, verifies browser behavior, and builds the WASM website and four PDF versions of the CV with mandatory design checks.</p>
+            <h3>rust-switcher-rs</h3>
+            <p>A Windows 11 keyboard-layout switcher: local text conversion and language scoring with no telemetry, a dedicated core crate, and release automation that publishes installers and winget manifests.</p>
             <ul class="source-links">
-              <li><a href="https://github.com/qqrm/CV/blob/main/.github/workflows/build-test.yml">Test and build pipeline</a></li>
-              <li><a href="https://github.com/qqrm/CV/blob/main/scripts/check_services_browser.cjs">Browser regression gates</a></li>
-              <li><a href="https://github.com/qqrm/CV/blob/main/scripts/check_pdf_design.py">PDF design gates</a></li>
+              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/crates/rust-switcher-core/src/text/mapping.rs">Layout mapping core</a></li>
+              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/docs/security.md">Input and privacy model</a></li>
+              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/.github/workflows/input-regression.yml">Input regression workflow</a></li>
+              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/tree/dev/.github/scripts">Release automation</a></li>
+            </ul>
+          </article>
+          <article class="evidence-item">
+            <h3>webgpu-candles</h3>
+            <p>An interactive spot-market candlestick chart in Rust and WebAssembly: a WebGPU renderer with live Binance data, a deterministic one-million-candle stress mode, benchmarks and browser end-to-end tests.</p>
+            <ul class="source-links">
+              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/src/infrastructure/rendering/renderer/render_loop.rs">WebGPU render loop</a></li>
+              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/benches/webgpu_bench.rs">Renderer benchmark</a></li>
+              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/e2e/chart.spec.ts">Browser end-to-end tests</a></li>
+              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/DOCS/perf.md">Performance notes</a></li>
+            </ul>
+          </article>
+          <article class="evidence-item">
+            <h3>better-trafficmonitor-ai-usage-plugin</h3>
+            <p>A native TrafficMonitor plug-in: a C++ host layer over a Rust core that reads Claude, Codex, ZCode and Kimi Code usage, with contract tests and a release quality gate.</p>
+            <ul class="source-links">
+              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/tree/main/crates/usage_core/src">Provider integrations</a></li>
+              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/crates/native_contract_tests/tests/negative_controls.rs">Native contract tests</a></li>
+              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/quality-gate.yml">Quality gate</a></li>
+              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/release.yml">Release workflow</a></li>
             </ul>
           </article>
         </div>
