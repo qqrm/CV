@@ -308,78 +308,51 @@
         <div class="section-intro">
           <p class="eyebrow">Код и проверки</p>
           <h2 id="evidence-title">Инженерию можно проверить</h2>
-          <p>Эти открытые проекты показывают, как я встраиваю ИИ-агентов в разработку, делаю нативные и кроссплатформенные приложения и автоматизирую релизы. Ваш продукт получит ту же инженерную дисциплину.</p>
+          <p>Личные публичные проекты: здесь видно качество, которое я переношу в клиентскую работу. Клиентская работа под NDA здесь не показана.</p>
         </div>
+        <h3 class="evidence-group">AI-инструменты</h3>
         <div class="evidence-list">
           <article class="evidence-item">
-            <h3>vspomni-rs</h3>
-            <p>CLI и MCP-сервер на Rust: ищет прошлые сессии в OpenCode, Codex, Claude Code и Cursor, поддерживает подключаемые источники и строгий конвейер CI.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm/vspomni-rs/tree/main/src/adapters">Адаптеры харнессов</a></li>
-              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/src/mcp.rs">MCP-сервер</a></li>
-              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/tests/mcp.rs">Тесты MCP</a></li>
-              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/.github/workflows/ci.yml">Строгий CI</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm/vspomni-rs">vspomni-rs</a></h3>
+            <p>Полный цикл: CLI, MCP-сервер, адаптеры под OpenCode, Codex, Claude Code и Cursor.</p>
           </article>
           <article class="evidence-item">
-            <h3>rust-switcher-rs</h3>
-            <p>Переключатель раскладки для Windows 11: локальная конвертация текста и оценка языка без телеметрии, отдельный core-крейт и автоматизация релизов с публикацией установщиков и манифестов winget.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/crates/rust-switcher-core/src/text/mapping.rs">Ядро преобразования раскладок</a></li>
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/docs/security.md">Модель ввода и приватности</a></li>
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/.github/workflows/input-regression.yml">Регрессионный конвейер ввода</a></li>
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/tree/dev/.github/scripts">Автоматизация релизов</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin">better-trafficmonitor-ai-usage-plugin</a></h3>
+            <p>Полный цикл: ядро на Rust для расхода Claude, Codex, ZCode и Kimi Code, C++-мост, контрактные тесты.</p>
+          </article>
+        </div>
+        <h3 class="evidence-group">Десктопные инструменты</h3>
+        <div class="evidence-list">
+          <article class="evidence-item">
+            <h3><a href="https://github.com/qqrm/Stream-Tube-Desktop/tree/developer">BetterTube</a></h3>
+            <p>Форк Stream Tube. Моя часть: плеер, интерфейс, настройки.</p>
           </article>
           <article class="evidence-item">
-            <h3>webgpu-candles <span class="project-status">Завершённый проект</span></h3>
-            <p>Интерактивный график свечей спотового рынка на Rust и WebAssembly: рендеринг на WebGPU с живыми данными Binance, детерминированный стресс-режим на миллион свечей, бенчмарки и браузерные e2e-тесты.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/src/infrastructure/rendering/renderer/render_loop.rs">Цикл рендеринга WebGPU</a></li>
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/benches/webgpu_bench.rs">Бенчмарк рендерера</a></li>
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/e2e/chart.spec.ts">Браузерные e2e-тесты</a></li>
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/DOCS/perf.md">Заметки о производительности</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-labs/mail">Better Mail</a></h3>
+            <p>Моя часть в этом форке Flectar Mail: Exchange через EWS - клиент, календарь, ответы на приглашения, состояние аккаунта.</p>
           </article>
           <article class="evidence-item">
-            <h3>better-trafficmonitor-ai-usage-plugin</h3>
-            <p>Нативный плагин TrafficMonitor: слой C++ над ядром на Rust, который читает расход Claude, Codex, ZCode и Kimi Code; контрактные тесты и гейт качества релиза.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/tree/main/crates/usage_core/src">Интеграции провайдеров</a></li>
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/crates/native_contract_tests/tests/negative_controls.rs">Контрактные тесты нативной части</a></li>
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/quality-gate.yml">Гейт качества</a></li>
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/release.yml">Релизный конвейер</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-labs/rust-switcher-rs">rust-switcher-rs</a></h3>
+            <p>Основной автор: ядро конвертации текста, интеграция с Windows, автоматизация релизов.</p>
+          </article>
+        </div>
+        <h3 class="evidence-group">Инженерия</h3>
+        <div class="evidence-list">
+          <article class="evidence-item">
+            <h3><a href="https://github.com/qqrm-legacy/webgpu-candles">webgpu-candles</a> <span class="project-status">Завершённый проект</span></h3>
+            <p>Полный цикл: WebGPU-рендерер, живые данные Binance, бенчмарки, браузерные e2e-тесты.</p>
           </article>
           <article class="evidence-item">
-            <h3>Better Mail</h3>
-            <p>Поддержка Exchange в Better Mail — форке открытого клиента Flectar Mail: синхронизация почты, отправка, папки, календари и ответы на приглашения через EWS, с подключением к слоям аккаунтов и синхронизации.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/client.rs">Exchange-клиент</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/calendar.rs">Синхронизация календаря</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/actions.rs">Ответы на приглашения и действия</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/db/repo/ews.rs">Состояние Exchange-аккаунта</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-legacy/weekly-gh-digest">weekly-gh-digest</a></h3>
+            <p>Полный цикл: бот-дайджест в Telegram, доставка, состояние в git-ветках, CI.</p>
           </article>
           <article class="evidence-item">
-            <h3>weekly-gh-digest</h3>
-            <p>Serverless Telegram-бот на Rust: ежедневный дайджест GitHub-проектов на основе проверенных данных, работает целиком на GitHub Actions и хранит состояние в git-ветках.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/daily_run.py">Ежедневный запуск</a></li>
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/test_daily_run.py">Тесты запуска</a></li>
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/workflows/run-bot.yml">Workflow бота</a></li>
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/src/delivery.rs">Доставка сообщений</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-legacy/twir-deploy-notify">twir-deploy-notify</a></h3>
+            <p>Полный цикл: парсер This Week in Rust, генератор MarkdownV2, доставка.</p>
           </article>
           <article class="evidence-item">
-            <h3>twir-deploy-notify</h3>
-            <p>Serverless-мост в Telegram на Rust: разбирает выпуски This Week in Rust, собирает MarkdownV2 и публикует ленту @yatwir из GitHub Actions.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/shared/parser.rs">Парсер выпусков</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/shared/generator_shared.rs">Генератор MarkdownV2</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/tests/generator.rs">Тесты генератора</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/.github/workflows/prod.yml">Продакшн-workflow</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-legacy/rust-hh-feed">rust-hh-feed</a></h3>
+            <p>Полный цикл: serverless-бот на Rust, который по расписанию публикует свежие Rust-вакансии в Telegram.</p>
           </article>
         </div>
       </section>

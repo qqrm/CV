@@ -308,78 +308,51 @@
         <div class="section-intro">
           <p class="eyebrow">Code and checks</p>
           <h2 id="evidence-title">Engineering you can inspect</h2>
-          <p>These public projects show how I integrate AI coding agents, build native and cross-platform products, and automate releases. Your product receives the same engineering discipline.</p>
+          <p>Personal public projects that show the quality I bring to client work. Client work is under NDA and is not shown here.</p>
         </div>
+        <h3 class="evidence-group">AI tools</h3>
         <div class="evidence-list">
           <article class="evidence-item">
-            <h3>vspomni-rs</h3>
-            <p>A Rust CLI and MCP server that searches past sessions across OpenCode, Codex, Claude Code and Cursor, with pluggable sources and a strict CI pipeline.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm/vspomni-rs/tree/main/src/adapters">Harness adapters</a></li>
-              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/src/mcp.rs">MCP server</a></li>
-              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/tests/mcp.rs">MCP tests</a></li>
-              <li><a href="https://github.com/qqrm/vspomni-rs/blob/main/.github/workflows/ci.yml">Strict CI pipeline</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm/vspomni-rs">vspomni-rs</a></h3>
+            <p>End-to-end: CLI, MCP server, adapters for OpenCode, Codex, Claude Code and Cursor.</p>
           </article>
           <article class="evidence-item">
-            <h3>rust-switcher-rs</h3>
-            <p>A Windows 11 keyboard-layout switcher: local text conversion and language scoring with no telemetry, a dedicated core crate, and release automation that publishes installers and winget manifests.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/crates/rust-switcher-core/src/text/mapping.rs">Layout mapping core</a></li>
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/docs/security.md">Input and privacy model</a></li>
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/blob/dev/.github/workflows/input-regression.yml">Input regression workflow</a></li>
-              <li><a href="https://github.com/qqrm-labs/rust-switcher-rs/tree/dev/.github/scripts">Release automation</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin">better-trafficmonitor-ai-usage-plugin</a></h3>
+            <p>End-to-end: Rust core for Claude, Codex, ZCode and Kimi Code usage, C++ host bridge, contract tests.</p>
+          </article>
+        </div>
+        <h3 class="evidence-group">Desktop tools</h3>
+        <div class="evidence-list">
+          <article class="evidence-item">
+            <h3><a href="https://github.com/qqrm/Stream-Tube-Desktop/tree/developer">BetterTube</a></h3>
+            <p>Fork of Stream Tube. My part: player, interface and settings work.</p>
           </article>
           <article class="evidence-item">
-            <h3>webgpu-candles <span class="project-status">Finished project</span></h3>
-            <p>An interactive spot-market candlestick chart in Rust and WebAssembly: a WebGPU renderer with live Binance data, a deterministic one-million-candle stress mode, benchmarks and browser end-to-end tests.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/src/infrastructure/rendering/renderer/render_loop.rs">WebGPU render loop</a></li>
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/benches/webgpu_bench.rs">Renderer benchmark</a></li>
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/e2e/chart.spec.ts">Browser end-to-end tests</a></li>
-              <li><a href="https://github.com/qqrm-legacy/webgpu-candles/blob/main/DOCS/perf.md">Performance notes</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-labs/mail">Better Mail</a></h3>
+            <p>My part in this fork of Flectar Mail: Exchange over EWS - client, calendar, invitation replies, account state.</p>
           </article>
           <article class="evidence-item">
-            <h3>better-trafficmonitor-ai-usage-plugin</h3>
-            <p>A native TrafficMonitor plug-in: a C++ host layer over a Rust core that reads Claude, Codex, ZCode and Kimi Code usage, with contract tests and a release quality gate.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/tree/main/crates/usage_core/src">Provider integrations</a></li>
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/crates/native_contract_tests/tests/negative_controls.rs">Native contract tests</a></li>
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/quality-gate.yml">Quality gate</a></li>
-              <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/release.yml">Release workflow</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-labs/rust-switcher-rs">rust-switcher-rs</a></h3>
+            <p>Main author: text conversion core, Windows integration, release automation.</p>
+          </article>
+        </div>
+        <h3 class="evidence-group">Engineering</h3>
+        <div class="evidence-list">
+          <article class="evidence-item">
+            <h3><a href="https://github.com/qqrm-legacy/webgpu-candles">webgpu-candles</a> <span class="project-status">Finished project</span></h3>
+            <p>End-to-end: WebGPU renderer, live Binance data, benchmarks, browser end-to-end tests.</p>
           </article>
           <article class="evidence-item">
-            <h3>Better Mail</h3>
-            <p>Exchange support in Better Mail, a fork of the open-source Flectar Mail client: mail sync, sending, folders, calendars and meeting replies over EWS, wired into the account and sync layers.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/client.rs">Exchange client</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/calendar.rs">Calendar sync</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/exchange/actions.rs">Invitation replies and actions</a></li>
-              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/db/repo/ews.rs">Exchange account state</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-legacy/weekly-gh-digest">weekly-gh-digest</a></h3>
+            <p>End-to-end: Telegram digest bot, delivery, state in git branches, CI.</p>
           </article>
           <article class="evidence-item">
-            <h3>weekly-gh-digest</h3>
-            <p>A serverless Telegram bot in Rust: an evidence-based daily GitHub project digest, running entirely on GitHub Actions with state kept in git branches.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/daily_run.py">Daily run</a></li>
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/test_daily_run.py">Run tests</a></li>
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/workflows/run-bot.yml">Bot workflow</a></li>
-              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/src/delivery.rs">Message delivery</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-legacy/twir-deploy-notify">twir-deploy-notify</a></h3>
+            <p>End-to-end: This Week in Rust parser, MarkdownV2 generator, delivery.</p>
           </article>
           <article class="evidence-item">
-            <h3>twir-deploy-notify</h3>
-            <p>A serverless Telegram bridge in Rust: parses This Week in Rust posts, renders Telegram MarkdownV2 and publishes the @yatwir feed from GitHub Actions.</p>
-            <ul class="source-links">
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/shared/parser.rs">Post parser</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/shared/generator_shared.rs">MarkdownV2 generator</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/tests/generator.rs">Generator tests</a></li>
-              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/.github/workflows/prod.yml">Production workflow</a></li>
-            </ul>
+            <h3><a href="https://github.com/qqrm-legacy/rust-hh-feed">rust-hh-feed</a></h3>
+            <p>End-to-end: serverless Rust bot that posts fresh Rust vacancies to Telegram on a schedule.</p>
           </article>
         </div>
       </section>
