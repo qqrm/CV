@@ -351,6 +351,36 @@
               <li><a href="https://github.com/qqrm/better-trafficmonitor-ai-usage-plugin/blob/main/.github/workflows/release.yml">Релизный конвейер</a></li>
             </ul>
           </article>
+          <article class="evidence-item">
+            <h3>Better Mail</h3>
+            <p>Поддержка Exchange в открытом клиенте Flectar Mail: крейт EWS для синхронизации почты, отправки, папок, календарей и ответов на приглашения, подключённый к слоям аккаунтов и синхронизации.</p>
+            <ul class="source-links">
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/ews/src/lib.rs">Крейт EWS-клиента</a></li>
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/ews/src/types/operations.rs">SOAP-операции</a></li>
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/ews/src/interop.rs">Интероп-тесты EWS</a></li>
+              <li><a href="https://github.com/qqrm-labs/mail/blob/main/crates/flectar-mail-core/src/db/repo/ews.rs">Состояние Exchange-аккаунта</a></li>
+            </ul>
+          </article>
+          <article class="evidence-item">
+            <h3>weekly-gh-digest</h3>
+            <p>Serverless Telegram-бот на Rust: дважды в день публикует дайджест GitHub-проектов на основе проверенных данных и работает целиком на GitHub Actions, храня состояние в git-ветках.</p>
+            <ul class="source-links">
+              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/daily_run.py">Ежедневный запуск</a></li>
+              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/scripts/test_daily_run.py">Тесты запуска</a></li>
+              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/.github/workflows/run-bot.yml">Workflow бота</a></li>
+              <li><a href="https://github.com/qqrm-legacy/weekly-gh-digest/blob/main/src/delivery.rs">Доставка сообщений</a></li>
+            </ul>
+          </article>
+          <article class="evidence-item">
+            <h3>twir-deploy-notify</h3>
+            <p>Serverless-мост в Telegram на Rust: разбирает выпуски This Week in Rust, собирает MarkdownV2 и публикует ленту @yatwir из GitHub Actions.</p>
+            <ul class="source-links">
+              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/parser.rs">Парсер выпусков</a></li>
+              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/src/generator.rs">Генератор MarkdownV2</a></li>
+              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/tests/generator.rs">Тесты генератора</a></li>
+              <li><a href="https://github.com/qqrm-legacy/twir-deploy-notify/blob/main/.github/workflows/prod.yml">Продакшн-workflow</a></li>
+            </ul>
+          </article>
         </div>
       </section>
 
