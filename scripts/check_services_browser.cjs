@@ -280,7 +280,7 @@ async function main() {
           await page.locator(`.offer-nav a[href="#${id}"]`).click();
           assert.equal(new URL(page.url()).hash, `#${id}`);
         }
-        await page.locator('.header-contact').click();
+        await page.locator('.hero-actions a[href="#contact"]').click();
         assert.equal(new URL(page.url()).hash, '#contact');
         await page.locator(`.language-switch a[hreflang="${other}"]`).click();
         await expectPage(page, servicesPath(other), other);
@@ -304,7 +304,7 @@ async function main() {
         await open(page, servicesPath(lang));
         await inspectServices(page, lang, 375, 'light');
         assert.equal(await page.locator('[data-theme-toggle]').isVisible(), false, 'Theme control requires JavaScript');
-        await page.locator('.header-contact').click();
+        await page.locator('.hero-actions a[href="#contact"]').click();
         assert.equal(new URL(page.url()).hash, '#contact');
         await page.locator(`.language-switch a[hreflang="${other}"]`).click();
         await expectPage(page, servicesPath(other), other);
